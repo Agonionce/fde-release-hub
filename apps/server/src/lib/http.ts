@@ -22,6 +22,13 @@ export class AppError extends Error {
   }
 }
 
+/** Convert an absent row at a resource lookup boundary into the contract's 404. */
+export function found<T>(row: T | undefined, resource: string): T {
+  // defensive-ok: a requested resource may be absent from SQLite
+  if (row === undefined) throw new AppError('NOT_FOUND', `${resource} not found`, 404);
+  return row;
+}
+
 export function ok<T>(data: T): ApiSuccessEnvelope<T> {
   return {
     success: true,
@@ -61,6 +68,14 @@ export function registerErrorHandler(app: FastifyInstance): void {
         },
       };
       return reply.status(error.statusCode).send(payload);
+    }
+
+    // defensive-ok: Fastify rejects malformed JSON before Zod or a handler runs
+    if (error instanceof Error && 'statusCode' in error && error.statusCode === 400) {
+      const payload: ApiErrorEnvelope = {
+        success: false, error: { code: 'VALIDATION_ERROR', message: error.message },
+      };
+      return reply.status(400).send(payload);
     }
 
     app.log.error(error);
