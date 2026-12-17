@@ -1,18 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { buildApp } from '../src/app';
+import { expect, it } from 'vitest';
+import { request, testApp } from './api';
 
-describe('@fde/server baseline health check', () => {
-  it('GET /api/health returns contract-compliant success envelope', async () => {
-    const app = await buildApp();
-    const res = await app.inject({
-      method: 'GET',
-      url: '/api/health',
-    });
-
-    expect(res.statusCode).toBe(200);
-    const body = res.json();
-    expect(body.success).toBe(true);
-    expect(body.data.status).toBe('ok');
-    await app.close();
-  });
+it('GET /api/health returns the server identity and timestamp', async () => {
+  const app = await testApp();
+  const health = await request(app, 'health', '/api/health');
+  expect(health).toMatchObject({ status: 'ok', service: '@fde/server' });
+  expect(new Date(health.timestamp).toISOString()).toBe(health.timestamp);
 });

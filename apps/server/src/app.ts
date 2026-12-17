@@ -1,7 +1,9 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import cors from '@fastify/cors';
-import { HealthResponseDataSchema } from '@fde/shared';
-import { nowIso, ok, registerErrorHandler } from './lib/http';
+import { connect } from './db/connection';
+import { seedDemo } from './db/demo';
+import { registerErrorHandler } from './lib/http';
+import { registerRoutes } from './routes';
 
 export interface BuildAppOptions {
   databaseUrl?: string;
@@ -20,14 +22,9 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   registerErrorHandler(app);
 
-  app.get('/api/health', async () => {
-    const payload = HealthResponseDataSchema.parse({
-      status: 'ok',
-      service: '@fde/server',
-      timestamp: nowIso(),
-    });
-    return ok(payload);
-  });
-
+  const connection = await connect(options.databaseUrl);
+  app.addHook('onClose', async () => connection.close());
+  await connection.write(seedDemo);
+  registerRoutes(app, connection);
   return app;
 }

@@ -1,16 +1,11 @@
-import { DEMO_BUSINESSES } from '@fde/shared';
+import { connect } from './connection';
+import { seedDemo } from './demo';
 
-/**
- * Baseline seed entrypoint (`pnpm db:seed`).
- * Codex (`fde-be`) will expand this to idempotently populate Drizzle/LibSQL tables from `@fde/shared` DEMO_* fixtures.
- */
-async function main() {
-  console.log(
-    `[db:seed] Baseline contract ready with ${DEMO_BUSINESSES.length} demo businesses.`
-  );
+const connection = await connect();
+// defensive-ok: release the CLI database handle even if a fixture fails to insert
+try {
+  await connection.write(seedDemo);
+  console.log('[db:seed] Demo data ready.');
+} finally {
+  connection.close();
 }
-
-main().catch((err) => {
-  console.error('[db:seed] failed:', err);
-  process.exit(1);
-});
