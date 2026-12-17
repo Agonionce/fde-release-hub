@@ -1,0 +1,25 @@
+{
+  "name": "fde-release-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-business Git-driven R&D Requirement & Release Management Platform",
+  "packageManager": "pnpm@11.11.0",
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,WEB -c cyan,magenta \"pnpm --filter @fde/server dev\" \"pnpm --filter @fde/web dev\"",
+    "dev:server": "pnpm --filter @fde/server dev",
+    "dev:web": "pnpm --filter @fde/web dev",
+    "build": "pnpm --filter @fde/shared typecheck && pnpm --filter @fde/server typecheck && pnpm --filter @fde/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:be": "pnpm --filter @fde/shared test && pnpm --filter @fde/server test",
+    "test:fe": "pnpm --filter @fde/web test",
+    "db:seed": "pnpm --filter @fde/server db:seed"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
