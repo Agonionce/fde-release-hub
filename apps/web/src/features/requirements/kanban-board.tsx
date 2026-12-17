@@ -19,7 +19,7 @@ export function KanbanBoard({
   dense?: boolean;
 }) {
   return (
-    <div className="flex h-full min-h-[420px] snap-x gap-3 overflow-x-auto p-3 sm:p-4" role="list" aria-label="需求看板">
+    <div className="flex h-full min-h-[420px] snap-x gap-2.5 overflow-x-auto p-3 sm:p-4" role="list" aria-label="需求看板">
       {STATUS_ORDER.map((status) => {
         const items = requirements?.filter((r) => r.status === status) ?? [];
         const meta = REQUIREMENT_STATUS_META[status];
@@ -28,7 +28,7 @@ export function KanbanBoard({
             key={status}
             role="listitem"
             aria-label={`${meta.label}（${items.length}）`}
-            className={cn('flex flex-1 basis-0 snap-start scroll-ml-3 flex-col rounded-xl bg-rail/70', dense ? 'min-w-[172px]' : 'min-w-[216px]')}
+            className={cn('flex flex-1 basis-0 snap-start scroll-ml-3 flex-col rounded-xl bg-rail/70', dense ? 'min-w-[168px]' : 'min-w-[184px]')}
           >
             <header className="flex items-center gap-2 px-3 pb-2 pt-3" title={meta.description}>
               <StatusDot status={status} />

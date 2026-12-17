@@ -102,7 +102,7 @@ export function Dialog({
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-4 py-[8vh]">
+    <div className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto px-4 py-[8vh]">
       <div className="fixed inset-0 animate-fade-in bg-[#1F2329]/35" onMouseDown={safeClose} aria-hidden />
       <div
         ref={panelRef}

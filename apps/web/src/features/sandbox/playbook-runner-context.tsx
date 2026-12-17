@@ -155,6 +155,12 @@ export function PlaybookRunnerProvider({ children }: { children: ReactNode }) {
     try {
       const result = await apiClient.resetDemoData();
       setRuns({});
+      if (
+        result.businesses[0] &&
+        (!ws.activeBusinessId || !result.businesses.some((b) => b.id === ws.activeBusinessId))
+      ) {
+        ws.selectBusiness(result.businesses[0].id);
+      }
       ws.announce({
         title: '演示环境已重置',
         description: `已恢复 ${result.businesses.length} 条业务线的初始需求、版本与通知`,

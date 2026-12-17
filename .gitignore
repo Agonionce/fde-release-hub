@@ -21,7 +21,8 @@ apps/server/data/
 .env.local
 .env.*.local
 
-# Logs & OS files
+# Logs & OS / local agent files
 *.log
 .DS_Store
 coverage/
+.claude/
