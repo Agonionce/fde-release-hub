@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: FDE Release Hub",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#F7F8FA",
+        "tonalRamp": [
+          "#1F2329",
+          "#4B5361",
+          "#646B77",
+          "#9AA1AC",
+          "#D0D5DD",
+          "#E4E7EC",
+          "#EEF1F5",
+          "#F7F8FA"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#1F2329",
+          "#4B5361",
+          "#646B77",
+          "#9AA1AC",
+          "#D0D5DD",
+          "#E4E7EC",
+          "#EEF1F5",
+          "#F7F8FA"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Slate Rail",
+        "canonical": "#EEF1F5",
+        "tonalRamp": [
+          "#DDE3EC",
+          "#E4E8EE",
+          "#EEF1F5"
+        ]
+      },
+      "rail-hover": {
+        "role": "neutral",
+        "displayName": "Slate Rail Hover",
+        "canonical": "#E4E8EE",
+        "tonalRamp": [
+          "#DDE3EC",
+          "#E4E8EE",
+          "#EEF1F5"
+        ]
+      },
+      "rail-active": {
+        "role": "neutral",
+        "displayName": "Slate Rail Active",
+        "canonical": "#DDE3EC",
+        "tonalRamp": [
+          "#DDE3EC",
+          "#E4E8EE",
+          "#EEF1F5"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E4E7EC",
+        "tonalRamp": [
+          "#1F2329",
+          "#4B5361",
+          "#646B77",
+          "#9AA1AC",
+          "#D0D5DD",
+          "#E4E7EC",
+          "#EEF1F5",
+          "#F7F8FA"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Firm Hairline",
+        "canonical": "#D0D5DD",
+        "tonalRamp": [
+          "#1F2329",
+          "#4B5361",
+          "#646B77",
+          "#9AA1AC",
+          "#D0D5DD",
+          "#E4E7EC",
+          "#EEF1F5",
+          "#F7F8FA"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1F2329",
+        "tonalRamp": [
+          "#1F2329",
+          "#4B5361",
+          "#646B77",
+          "#9AA1AC",
+          "#D0D5DD",
+          "#E4E7EC",
+          "#EEF1F5",
+          "#F7F8FA"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2 (secondary)",
+        "canonical": "#4B5361",
+        "tonalRamp": [
+          "#1F2329",
+          "#4B5361",
+          "#646B77",
+          "#9AA1AC",
+          "#D0D5DD",
+          "#E4E7EC",
+          "#EEF1F5",
+          "#F7F8FA"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3 (meta)",
+        "canonical": "#646B77",
+        "tonalRamp": [
+          "#1F2329",
+          "#4B5361",
+          "#646B77",
+          "#9AA1AC",
+          "#D0D5DD",
+          "#E4E7EC",
+          "#EEF1F5",
+          "#F7F8FA"
+        ]
+      },
+      "ink-4": {
+        "role": "neutral",
+        "displayName": "Ink 4 (icons/disabled only)",
+        "canonical": "#9AA1AC",
+        "tonalRamp": [
+          "#1F2329",
+          "#4B5361",
+          "#646B77",
+          "#9AA1AC",
+          "#D0D5DD",
+          "#E4E7EC",
+          "#EEF1F5",
+          "#F7F8FA"
+        ]
+      },
+      "brand": {
+        "role": "primary",
+        "displayName": "Feishu Blue",
+        "canonical": "#3370FF",
+        "tonalRamp": [
+          "#1D4FD7",
+          "#245BDB",
+          "#3370FF",
+          "#EBF1FF"
+        ]
+      },
+      "brand-hover": {
+        "role": "primary",
+        "displayName": "Pressed Blue",
+        "canonical": "#245BDB",
+        "tonalRamp": [
+          "#1D4FD7",
+          "#245BDB",
+          "#3370FF",
+          "#EBF1FF"
+        ]
+      },
+      "brand-soft": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "#EBF1FF",
+        "tonalRamp": [
+          "#1D4FD7",
+          "#245BDB",
+          "#3370FF",
+          "#EBF1FF"
+        ]
+      },
+      "brand-ink": {
+        "role": "primary",
+        "displayName": "Blue Ink",
+        "canonical": "#1D4FD7",
+        "tonalRamp": [
+          "#1D4FD7",
+          "#245BDB",
+          "#3370FF",
+          "#EBF1FF"
+        ]
+      },
+      "st-dev": {
+        "role": "secondary",
+        "displayName": "Slate 开发中",
+        "canonical": "#8A93A3",
+        "tonalRamp": [
+          "#4B5361",
+          "#8A93A3",
+          "#EEF0F3"
+        ]
+      },
+      "st-dev-soft": {
+        "role": "secondary",
+        "displayName": "Slate 开发中 (soft fill)",
+        "canonical": "#EEF0F3",
+        "tonalRamp": [
+          "#4B5361",
+          "#8A93A3",
+          "#EEF0F3"
+        ]
+      },
+      "st-dev-ink": {
+        "role": "secondary",
+        "displayName": "Slate 开发中 (ink)",
+        "canonical": "#4B5361",
+        "tonalRamp": [
+          "#4B5361",
+          "#8A93A3",
+          "#EEF0F3"
+        ]
+      },
+      "st-test": {
+        "role": "secondary",
+        "displayName": "Amber 测试中",
+        "canonical": "#F2A50C",
+        "tonalRamp": [
+          "#8A5600",
+          "#F2A50C",
+          "#FFF5DE"
+        ]
+      },
+      "st-test-soft": {
+        "role": "secondary",
+        "displayName": "Amber 测试中 (soft fill)",
+        "canonical": "#FFF5DE",
+        "tonalRamp": [
+          "#8A5600",
+          "#F2A50C",
+          "#FFF5DE"
+        ]
+      },
+      "st-test-ink": {
+        "role": "secondary",
+        "displayName": "Amber 测试中 (ink)",
+        "canonical": "#8A5600",
+        "tonalRamp": [
+          "#8A5600",
+          "#F2A50C",
+          "#FFF5DE"
+        ]
+      },
+      "st-pend": {
+        "role": "secondary",
+        "displayName": "Violet 待合入",
+        "canonical": "#8B5CF6",
+        "tonalRamp": [
+          "#6234D4",
+          "#8B5CF6",
+          "#F2ECFF"
+        ]
+      },
+      "st-pend-soft": {
+        "role": "secondary",
+        "displayName": "Violet 待合入 (soft fill)",
+        "canonical": "#F2ECFF",
+        "tonalRamp": [
+          "#6234D4",
+          "#8B5CF6",
+          "#F2ECFF"
+        ]
+      },
+      "st-pend-ink": {
+        "role": "secondary",
+        "displayName": "Violet 待合入 (ink)",
+        "canonical": "#6234D4",
+        "tonalRamp": [
+          "#6234D4",
+          "#8B5CF6",
+          "#F2ECFF"
+        ]
+      },
+      "st-merged": {
+        "role": "secondary",
+        "displayName": "Cyan-Blue 已合入",
+        "canonical": "#1B9AD6",
+        "tonalRamp": [
+          "#0A6596",
+          "#1B9AD6",
+          "#E3F4FC"
+        ]
+      },
+      "st-merged-soft": {
+        "role": "secondary",
+        "displayName": "Cyan-Blue 已合入 (soft fill)",
+        "canonical": "#E3F4FC",
+        "tonalRamp": [
+          "#0A6596",
+          "#1B9AD6",
+          "#E3F4FC"
+        ]
+      },
+      "st-merged-ink": {
+        "role": "secondary",
+        "displayName": "Cyan-Blue 已合入 (ink)",
+        "canonical": "#0A6596",
+        "tonalRamp": [
+          "#0A6596",
+          "#1B9AD6",
+          "#E3F4FC"
+        ]
+      },
+      "st-rel": {
+        "role": "secondary",
+        "displayName": "Green 已发布",
+        "canonical": "#2EA44F",
+        "tonalRamp": [
+          "#17743A",
+          "#2EA44F",
+          "#E6F6EA"
+        ]
+      },
+      "st-rel-soft": {
+        "role": "secondary",
+        "displayName": "Green 已发布 (soft fill)",
+        "canonical": "#E6F6EA",
+        "tonalRamp": [
+          "#17743A",
+          "#2EA44F",
+          "#E6F6EA"
+        ]
+      },
+      "st-rel-ink": {
+        "role": "secondary",
+        "displayName": "Green 已发布 (ink)",
+        "canonical": "#17743A",
+        "tonalRamp": [
+          "#17743A",
+          "#2EA44F",
+          "#E6F6EA"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Rollback Carmine",
+        "canonical": "#E0245E",
+        "tonalRamp": [
+          "#B4153F",
+          "#E0245E",
+          "#F6C1D0",
+          "#FDECF1"
+        ]
+      },
+      "alert-soft": {
+        "role": "tertiary",
+        "displayName": "Rollback Carmine (soft fill)",
+        "canonical": "#FDECF1",
+        "tonalRamp": [
+          "#B4153F",
+          "#E0245E",
+          "#F6C1D0",
+          "#FDECF1"
+        ]
+      },
+      "alert-ink": {
+        "role": "tertiary",
+        "displayName": "Rollback Carmine (ink)",
+        "canonical": "#B4153F",
+        "tonalRamp": [
+          "#B4153F",
+          "#E0245E",
+          "#F6C1D0",
+          "#FDECF1"
+        ]
+      },
+      "alert-line": {
+        "role": "tertiary",
+        "displayName": "Rollback Carmine (border)",
+        "canonical": "#F6C1D0",
+        "tonalRamp": [
+          "#B4153F",
+          "#E0245E",
+          "#F6C1D0",
+          "#FDECF1"
+        ]
+      },
+      "debt": {
+        "role": "tertiary",
+        "displayName": "Back-merge Orange",
+        "canonical": "#F07B1D",
+        "tonalRamp": [
+          "#A84B00",
+          "#F07B1D",
+          "#FBD3AE",
+          "#FFF2E5"
+        ]
+      },
+      "debt-soft": {
+        "role": "tertiary",
+        "displayName": "Back-merge Orange (soft fill)",
+        "canonical": "#FFF2E5",
+        "tonalRamp": [
+          "#A84B00",
+          "#F07B1D",
+          "#FBD3AE",
+          "#FFF2E5"
+        ]
+      },
+      "debt-ink": {
+        "role": "tertiary",
+        "displayName": "Back-merge Orange (ink)",
+        "canonical": "#A84B00",
+        "tonalRamp": [
+          "#A84B00",
+          "#F07B1D",
+          "#FBD3AE",
+          "#FFF2E5"
+        ]
+      },
+      "debt-line": {
+        "role": "tertiary",
+        "displayName": "Back-merge Orange (border)",
+        "canonical": "#FBD3AE",
+        "tonalRamp": [
+          "#A84B00",
+          "#F07B1D",
+          "#FBD3AE",
+          "#FFF2E5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Dialog and drawer titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Page title in the 48px header, kanban column names, stat values."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Card titles (500), nav items, form controls, banners. Tabular numerals on."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Field labels, hints, descriptions, timeline event names."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, rail section labels, meta rows, timestamps, plank captions. 11px is the floor."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Identifiers and Git evidence only: keys, repos, branches, versions, SHAs, event types."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(16, 24, 40, 0.05)",
+        "purpose": "Resting cards, inputs, primary/secondary buttons, selected segment."
+      },
+      {
+        "name": "raised",
+        "value": "0 2px 6px -1px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04)",
+        "purpose": "Requirement card hover only."
+      },
+      {
+        "name": "overlay",
+        "value": "0 12px 32px -8px rgba(16, 24, 40, 0.22), 0 4px 10px -4px rgba(16, 24, 40, 0.10)",
+        "purpose": "Dialogs, sheets, toasts, floating rails and the overlay simulator."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px rgba(51, 112, 255, 0.20)",
+        "purpose": "Field focus ring (border turns brand). Global :focus-visible is a 2px #3370FF outline, offset 2px."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-expo-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All entrances: dialog, sheet, toast, flash-ring."
+      },
+      {
+        "name": "duration-color",
+        "value": "150ms",
+        "purpose": "Hover/active colour, border and shadow transitions."
+      },
+      {
+        "name": "fade-in",
+        "value": "160ms ease-out",
+        "purpose": "Scrim fade."
+      },
+      {
+        "name": "dialog-in",
+        "value": "200ms; translateY(8px) scale(0.985) to rest",
+        "purpose": "Dialog entrance."
+      },
+      {
+        "name": "sheet-in",
+        "value": "220ms; translateX(24px) to rest",
+        "purpose": "Right sheets, simulator overlay, mobile nav."
+      },
+      {
+        "name": "toast-in",
+        "value": "260ms; translateY(12px) + blur(2px) to rest",
+        "purpose": "Toasts and Feishu card pop-ins."
+      },
+      {
+        "name": "flash-ring",
+        "value": "2.4s, once; #EBF1FF wash + 3px rgba(51,112,255,0.35) ring fading to white",
+        "purpose": "A requirement card whose status just changed."
+      },
+      {
+        "name": "shimmer",
+        "value": "1.6s linear infinite",
+        "purpose": "Skeleton loading bars."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "1ms",
+        "purpose": "prefers-reduced-motion clamps all animation and transition durations."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one blue action per area (新建需求, confirm).",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>新建需求</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:6px;background:#3370FF;color:#fff;font:500 13px/20px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;box-shadow:0 1px 2px rgba(16,24,40,0.05);cursor:pointer;transition:background-color 150ms} .ds-btn-primary:hover{background:#245BDB} .ds-btn-primary:active{background:#1D4FD7} .ds-btn-primary:focus-visible{outline:2px solid #3370FF;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default button: white, firm hairline.",
+      "html": "<button class=\"ds-btn-secondary\">仅看回滚告警</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #D0D5DD;border-radius:6px;background:#fff;color:#1F2329;font:500 13px/20px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;box-shadow:0 1px 2px rgba(16,24,40,0.05);cursor:pointer;transition:background-color 150ms,border-color 150ms} .ds-btn-secondary:hover{border-color:#9AA1AC;background:#F7F8FA} .ds-btn-secondary:active{background:#EEF1F5} .ds-btn-secondary:focus-visible{outline:2px solid #3370FF;outline-offset:2px}"
+    },
+    {
+      "name": "Danger Soft Button",
+      "kind": "button",
+      "refersTo": "button-danger-soft",
+      "description": "In-banner action on alert surfaces.",
+      "html": "<button class=\"ds-btn-danger-soft\">只看告警需求</button>",
+      "css": ".ds-btn-danger-soft{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid #F6C1D0;border-radius:4px;background:#fff;color:#B4153F;font:500 12px/18px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;cursor:pointer;transition:background-color 150ms} .ds-btn-danger-soft:hover{background:#FDECF1} .ds-btn-danger-soft:focus-visible{outline:2px solid #3370FF;outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Labelled field with blue focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">需求标题<span class=\"ds-req\">*</span></span><input class=\"ds-input\" placeholder=\"搜索编号、标题、负责人、分支、版本\"></label>",
+      "css": ".ds-field{display:block;width:280px;font-family:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif} .ds-field-label{display:flex;gap:4px;margin-bottom:4px;font:500 12px/18px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;color:#4B5361} .ds-req{color:#E0245E} .ds-input{display:block;width:100%;padding:6px 10px;border:1px solid #D0D5DD;border-radius:6px;background:#fff;color:#1F2329;font:400 13px/20px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;caret-color:#3370FF;box-shadow:0 1px 2px rgba(16,24,40,0.05);transition:border-color 150ms} .ds-input::placeholder{color:#6F7682} .ds-input:hover{border-color:#9AA1AC} .ds-input:focus{outline:none;border-color:#3370FF;box-shadow:0 0 0 2px rgba(51,112,255,0.20)}"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Slate rail nav; active item gets rail-active fill and a blue icon.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-nav ds-nav-active\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M8 7v7\"/><path d=\"M12 7v4\"/><path d=\"M16 7v9\"/></svg>需求</a><a class=\"ds-nav\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\"/><path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/></svg>版本发布</a></nav>",
+      "css": ".ds-rail{width:232px;padding:8px;background:#EEF1F5;display:flex;flex-direction:column;gap:2px} .ds-nav{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:6px;color:#4B5361;font:400 13px/20px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;text-decoration:none;transition:background-color 150ms,color 150ms} .ds-nav svg{color:#646B77} .ds-nav:hover{background:#E4E8EE;color:#1F2329} .ds-nav-active{background:#DDE3EC;color:#1F2329;font-weight:500} .ds-nav-active svg{color:#3370FF} .ds-nav:focus-visible{outline:2px solid #3370FF;outline-offset:2px}"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "status-pill-testing",
+      "description": "The five-hue status ramp plus the two alarms.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-dev\"><i></i>开发中</span><span class=\"ds-pill ds-test\"><i></i>测试中</span><span class=\"ds-pill ds-pend\"><i></i>待合入</span><span class=\"ds-pill ds-merged\"><i></i>已合入</span><span class=\"ds-pill ds-rel\"><i></i>已发布</span><span class=\"ds-pill ds-rollback\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg>回滚待重发</span><span class=\"ds-pill ds-debt\">待反合</span><span class=\"ds-ver\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/></svg>pay-api@v1.1.0</span></div>",
+      "css": ".ds-pills{display:flex;flex-wrap:wrap;gap:4px} .ds-pill{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border-radius:4px;font:500 11px/16px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;white-space:nowrap} .ds-pill i{width:6px;height:6px;border-radius:999px;background:currentColor} .ds-dev{background:#EEF0F3;color:#4B5361} .ds-dev i{background:#8A93A3} .ds-test{background:#FFF5DE;color:#8A5600} .ds-test i{background:#F2A50C} .ds-pend{background:#F2ECFF;color:#6234D4} .ds-pend i{background:#8B5CF6} .ds-merged{background:#E3F4FC;color:#0A6596} .ds-merged i{background:#1B9AD6} .ds-rel{background:#E6F6EA;color:#17743A} .ds-rel i{background:#2EA44F} .ds-rollback{background:#E0245E;color:#fff} .ds-debt{background:#FFF2E5;color:#A84B00;border:1px solid #FBD3AE} .ds-ver{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border:1px solid #BFE6CB;border-radius:4px;background:#E6F6EA;color:#17743A;font:400 11px/16px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace}"
+    },
+    {
+      "name": "Requirement Card with Plank Gauge",
+      "kind": "card",
+      "refersTo": "requirement-card",
+      "description": "Signature: one five-step plank per repo, waterline at the shortest plank.",
+      "html": "<button class=\"ds-card\"><div class=\"ds-card-top\"><span class=\"ds-key\">PAY-102</span><span class=\"ds-prio\">P0</span></div><p class=\"ds-card-title\">微信分账原路部分退款与风控校验</p><div class=\"ds-gauge\"><span class=\"ds-repo\">pay-api</span><span class=\"ds-bar\"><b class=\"m\"></b><b class=\"m\"></b><b class=\"m\"></b><b class=\"m\"></b><b></b></span><span class=\"ds-cap m\">已合入</span><span class=\"ds-repo lim\">pay-web</span><span class=\"ds-bar\"><b class=\"t\"></b><b class=\"t\"></b><b></b><b></b><b></b></span><span class=\"ds-cap t\">测试中</span><span class=\"ds-water\"></span></div><p class=\"ds-gauge-foot\"><strong>0/2</strong> 仓已发布 · 最短板 <code>pay-web</code></p><div class=\"ds-card-foot\"><span>林书晴</span><span>16 小时前</span></div></button>",
+      "css": ".ds-card{display:block;width:240px;padding:12px;border:1px solid #E4E7EC;border-radius:8px;background:#fff;text-align:left;font-family:-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;box-shadow:0 1px 2px rgba(16,24,40,0.05);cursor:pointer;transition:border-color 150ms,box-shadow 150ms} .ds-card:hover{border-color:#D0D5DD;box-shadow:0 2px 6px -1px rgba(16,24,40,0.08),0 1px 2px rgba(16,24,40,0.04)} .ds-card:focus-visible{outline:2px solid #3370FF;outline-offset:2px} .ds-card-top{display:flex;align-items:center;gap:6px} .ds-key{font:500 11px/16px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace;color:#646B77} .ds-prio{display:inline-flex;align-items:center;height:18px;padding:0 4px;border-radius:4px;background:#1F2329;color:#fff;font:600 11px/1 ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace} .ds-card-title{margin:6px 0 0;font:500 13px/20px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;color:#1F2329} .ds-gauge{position:relative;margin-top:10px;display:grid;grid-template-columns:64px 1fr auto;column-gap:8px;row-gap:4px;align-items:center} .ds-repo{font:400 11px/16px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace;color:#646B77} .ds-repo.lim{font-weight:600;color:#1F2329} .ds-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px} .ds-bar b{display:block;height:4px;border-radius:2px;background:#E4E7EC} .ds-bar b.m{background:#1B9AD6} .ds-bar b.t{background:#F2A50C} .ds-cap{font:400 11px/16px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;text-align:right;color:#646B77} .ds-cap.t{color:#8A5600} .ds-water{position:absolute;top:-4px;bottom:-4px;left:calc(72px + (100% - 72px - 44px) * 0.4 - 1px);width:2px;border-radius:999px;background:rgba(31,35,41,0.7)} .ds-gauge-foot{margin:6px 0 0;font:400 11px/16px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;color:#646B77} .ds-gauge-foot strong{font-weight:500;color:#4B5361} .ds-gauge-foot code{font-family:ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace;color:#4B5361} .ds-card-foot{display:flex;justify-content:space-between;margin-top:10px;font:400 11px/16px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;color:#646B77}"
+    },
+    {
+      "name": "Rollback Banner",
+      "kind": "custom",
+      "refersTo": "banner-alert",
+      "description": "Risk banner under the business strip; never buried.",
+      "html": "<div class=\"ds-banner\" role=\"alert\"><span class=\"ds-banner-icon\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg></span><div class=\"ds-banner-text\"><strong>1 个需求因版本回滚待重发</strong><span>已从「已发布」退回「已合入」，请通过 Hotfix 或下个版本重新发布。</span></div><button class=\"ds-banner-btn\">只看告警需求</button></div>",
+      "css": ".ds-banner{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #F6C1D0;border-radius:8px;background:#FDECF1;color:#B4153F;font:400 13px/20px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif} .ds-banner-icon svg{width:16px;height:16px} .ds-banner-text{flex:1;min-width:0} .ds-banner-text strong{font-weight:600} .ds-banner-text span{margin-left:8px;opacity:0.9} .ds-banner-btn{height:24px;padding:0 8px;border:1px solid #F6C1D0;border-radius:4px;background:#fff;color:#B4153F;font:500 12px/18px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;cursor:pointer} .ds-banner-btn:hover{background:#FDECF1} .ds-banner-btn:focus-visible{outline:2px solid #3370FF;outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-control",
+      "description": "View tabs (看板 / 表格) and simulator mode switch.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><button class=\"ds-seg-item ds-seg-on\" role=\"tab\" aria-selected=\"true\">看板</button><button class=\"ds-seg-item\" role=\"tab\" aria-selected=\"false\">表格</button></div>",
+      "css": ".ds-seg{display:inline-flex;padding:2px;border-radius:6px;background:#EEF1F5} .ds-seg-item{height:28px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:#646B77;font:500 13px/20px -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif;cursor:pointer;transition:color 150ms} .ds-seg-item:hover{color:#1F2329} .ds-seg-on{background:#fff;color:#1F2329;box-shadow:0 1px 2px rgba(16,24,40,0.05)} .ds-seg-item:focus-visible{outline:2px solid #3370FF;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Release Desk",
+    "overview": "A daylight workbench for PMs and 发布经理 who keep it open all day. Cool paper ground, white work surfaces, and a tinted slate rail make a calm, Linear / 飞书项目 caliber product shell; the colour in the room belongs almost entirely to *state*. Five status hues on one ramp tell you where a requirement sits, two alarm colours tell you what is wrong, and Feishu blue tells you where to act. Nothing else is decorated.\n\nDensity is the job, not a compromise. The body runs at 13px with tabular numerals, labels at 11px, controls at 28–32px tall, and the board fills the width with five equal columns. Hierarchy comes from weight (500/600), ink steps, and hairline borders, never from size jumps or ornament. Evidence (branches, SHAs, versions, repo names, event types) is set in mono so it reads as fact, distinct from prose.\n\nThe signature is the **plank gauge**: every repo a requirement touches is drawn as a five-step bar, and a dark vertical waterline sits at the shortest plank. The aggregate status is *read off the geometry*, not told by a single label. The product mark repeats the same idea (three uneven planks under an amber waterline).",
+    "keyCharacteristics": [
+      "Light, flat, hairline-bordered; depth only where something floats.",
+      "Colour is semantic: status ramp, rollback red, back-merge orange, action blue.",
+      "13px system sans (PingFang SC first for Chinese), mono reserved for evidence.",
+      "Compact controls (24/28/32px), 4px grid, 2px plank gaps.",
+      "Risk surfaces (回滚待重发, 待反合) are loud and never buried."
+    ],
+    "rules": [
+      {
+        "name": "The Status-Owns-Hue Rule",
+        "body": "The five status hues mean status (or a directly analogous pipeline state). They are never used for decoration, categories or emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Alarms Rule",
+        "body": "Carmine means rollback or failure; orange means back-merge debt or Hotfix. Priority stays in ink (P0 solid ink, P1/P2 outlined), so an alarm colour on screen is always a real risk.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue-Means-Act Rule",
+        "body": "Feishu Blue marks where to act or what is selected/focused. It is not a status colour and not a fill for large areas.",
+        "section": "colors"
+      },
+      {
+        "name": "The Feishu Quarantine Rule",
+        "body": "The Feishu card palette (template bars and headers, #DEE0E3 borders, #646A73 meta text, #F2F3F5 tags) lives only inside FeishuCard / FeishuMessage previews, where it faithfully imitates Feishu. It does not leak into the workspace chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-Is-Evidence Rule",
+        "body": "Mono is used only for identifiers and Git evidence. Prose, labels and numbers in stats stay in sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "`tnum` is on globally; counts, ratios (1/2 仓已发布) and times always align.",
+        "section": "typography"
+      },
+      {
+        "name": "The 11px Floor Rule",
+        "body": "11px (the 2xs step) is the smallest text size in the workspace. Hierarchy below body comes from weight and ink, not from shrinking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "body": "Separation is a 1px line before it is a shadow. Raised is a hover response, overlay is for floating surfaces; nothing at rest is heavier than card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** let status hues carry state only, using the solid for dots/planks and the soft + ink pair for pills.",
+      "**Do** show multi-repo state with the plank gauge and its shortest-plank waterline rather than a single status label.",
+      "**Do** keep rollback (carmine) and back-merge (orange) visible in every view: card strip, rail count, banner, pill.",
+      "**Do** set requirement keys, repo names, branches, versions, SHAs and event types in mono; everything else in system sans with tabular numerals.",
+      "**Do** separate surfaces with 1px hairlines and the card shadow; reserve overlay shadow for floating panels.",
+      "**Do** use dashed borders only for \"not yet\" (empty slots, candidates, add affordances, rolled-back plank slot).",
+      "**Do** keep Feishu template colours inside the Feishu card preview."
+    ],
+    "donts": [
+      "**Don't** use carmine or orange for priority, emphasis or decoration; P0 is solid ink.",
+      "**Don't** introduce a sixth status hue or reuse a status hue for categories.",
+      "**Don't** set text below 11px or invent new size steps for hierarchy; use weight (500/600) and the ink ladder.",
+      "**Don't** add uppercase tracked kicker labels above sections; section labels are 11px sentence-case ink-3.",
+      "**Don't** use ink-4 for readable text; it is for icons, chevrons and disabled states.",
+      "**Don't** add decorative gradients, glows or heavy shadows; the only gradient is the skeleton shimmer."
+    ]
+  }
+}
