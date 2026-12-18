@@ -1,6 +1,8 @@
 # FDE Release Hub — 核心设计思路与使用展示指南
 
 > 对应《FDE X 研发测试题》交付要求第 3 项：说明项目的核心设计思路，并展示项目的使用与验收方式。
+> - **线上实机演示**：[https://fde.agonionce.beer](https://fde.agonionce.beer)
+> - **GitHub 源码仓库**：[https://github.com/Agonionce/fde-release-hub](https://github.com/Agonionce/fde-release-hub)
 
 ![FDE Release Hub 多业务工作台实拍（明亮模式）](./assets/workspace-kanban.png)
 ![FDE Release Hub 多业务工作台实拍（暗夜模式）](./assets/workspace-kanban-dark.png)

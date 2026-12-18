@@ -2,6 +2,9 @@
 
 > 《FDE X 研发测试题》完整全栈工程实现：通过消费抽象 Git Webhook 事件自动驱动多业务、多仓库需求生命周期流转（`开发中 → 测试中 → 待合入 → 已合入 → 已发布`）、版本发布归属溯源、Hotfix 与线上版本回滚闭环，并通过抽象 IM 接口推送飞书交互卡片通知。
 
+- 🌐 **线上体验地址（HTTPS）**：[https://fde.agonionce.beer](https://fde.agonionce.beer)
+- 📦 **GitHub 代码仓库**：[https://github.com/Agonionce/fde-release-hub](https://github.com/Agonionce/fde-release-hub)
+
 ![FDE Release Hub 工作台预览（明亮模式）](./docs/assets/workspace-kanban.png)
 ![FDE Release Hub 工作台预览（暗夜模式）](./docs/assets/workspace-kanban-dark.png)
 
