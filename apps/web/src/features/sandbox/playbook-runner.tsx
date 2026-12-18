@@ -48,7 +48,7 @@ function StepMarker({ run, number }: { run?: StepRun; number: number }) {
     <span
       className={cn(
         'relative z-[1] flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-2xs font-semibold tabular-nums',
-        status === 'idle' && 'border-line-strong bg-white text-ink-3',
+        status === 'idle' && 'border-line-strong bg-surface text-ink-3',
         status === 'running' && 'border-brand bg-brand-soft text-brand',
         status === 'success' && 'border-st-rel bg-st-rel text-white',
         status === 'error' && 'border-alert bg-alert text-white'
@@ -96,7 +96,7 @@ function StepItem({
       <div
         className={cn(
           'min-w-0 flex-1 rounded-lg border p-3 transition-colors duration-150',
-          isNext ? 'border-brand/40 bg-white shadow-raised' : 'border-line bg-white',
+          isNext ? 'border-brand/40 bg-surface shadow-raised' : 'border-line bg-surface',
           run?.status === 'error' && 'border-alert-line'
         )}
       >
@@ -113,12 +113,12 @@ function StepItem({
         </p>
 
         {run?.status === 'success' ? (
-          <div className="mt-2 space-y-1.5 rounded-md border border-[#BFE6CB] bg-st-rel-soft/60 px-2.5 py-2 text-xs" aria-live="polite">
+          <div className="mt-2 space-y-1.5 rounded-md border border-st-rel/30 bg-st-rel-soft/60 px-2.5 py-2 text-xs" aria-live="polite">
             <p className="text-ink-2">{run.summary}</p>
             {run.affected && run.affected.length > 0 ? (
               <div className="flex flex-wrap gap-1.5">
                 {run.affected.map((req) => (
-                  <span key={req.id} className="inline-flex items-center gap-1 rounded border border-line bg-white px-1.5 py-0.5">
+                  <span key={req.id} className="inline-flex items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5">
                     <span className="font-mono text-2xs text-ink-2">{req.key}</span>
                     <StatusPill status={req.status} />
                     {req.hasRollbackAlert ? <span className="text-2xs font-medium text-alert-ink">回滚告警</span> : null}
@@ -223,7 +223,7 @@ export function PlaybookRunner({ compact = false }: { compact?: boolean }) {
                 onClick={() => runner.select(p.id)}
                 className={cn(
                   'rounded-lg border p-3 text-left transition-colors duration-150',
-                  selected ? 'border-brand bg-white ring-1 ring-brand' : 'border-line bg-white hover:border-line-strong'
+                  selected ? 'border-brand bg-surface ring-1 ring-brand' : 'border-line bg-surface hover:border-line-strong'
                 )}
               >
                 <span className="flex items-center gap-1.5">

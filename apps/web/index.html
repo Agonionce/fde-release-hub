@@ -4,6 +4,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#EEF1F5" />
+    <!--
+      Zero-FOUC theme boot: resolve `fde.theme` ('light' | 'dark' | 'system', default 'system')
+      against prefers-color-scheme and stamp html.dark / data-theme / color-scheme before first
+      paint. Mirrors resolveTheme() in src/state/theme.tsx.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var dark = false;
+        try {
+          var stored = window.localStorage.getItem('fde.theme');
+          var pref = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+          dark =
+            pref === 'dark' ||
+            (pref === 'system' &&
+              typeof window.matchMedia === 'function' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+        } catch (e) {
+          dark = false;
+        }
+        root.classList.toggle('dark', dark);
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.style.colorScheme = dark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0D1017' : '#EEF1F5');
+      })();
+    </script>
+    <style>
+      html { background-color: #f7f8fa; }
+      html.dark { background-color: #11141c; }
+    </style>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F2329'/%3E%3Crect x='7' y='12' width='4' height='13' rx='1.5' fill='%233370FF'/%3E%3Crect x='14' y='8' width='4' height='17' rx='1.5' fill='%23ffffff'/%3E%3Crect x='21' y='15' width='4' height='10' rx='1.5' fill='%232EA44F'/%3E%3Crect x='5' y='14.5' width='22' height='1.5' rx='0.75' fill='%23F2A50C'/%3E%3C/svg%3E"

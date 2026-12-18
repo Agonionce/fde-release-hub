@@ -3,6 +3,7 @@ import { ChevronRight, GitMerge, Menu, PanelRightOpen, RotateCcw } from 'lucide-
 import { BusinessTile, WorkflowModeBadge } from '../../components/domain/badges';
 import { Button, IconButton } from '../../components/ui/button';
 import { Banner, Skeleton } from '../../components/ui/feedback';
+import { ThemeCycleButton, ThemeSwitcher } from '../../components/ui/theme-switcher';
 import { cn } from '../../lib/utils';
 import { useWorkspace } from '../../state/workspace';
 
@@ -10,7 +11,7 @@ export function PageHeader({ title, actions }: { title: string; actions?: ReactN
   const ws = useWorkspace();
   const business = ws.activeBusiness;
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-white px-3 sm:px-4">
+    <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-surface px-3 sm:px-4">
       <IconButton label="打开导航" className="lg:hidden" onClick={() => ws.setNavOpen(true)}>
         <Menu className="h-4 w-4" />
       </IconButton>
@@ -26,7 +27,12 @@ export function PageHeader({ title, actions }: { title: string; actions?: ReactN
         )}
         <h1 className="truncate font-semibold text-ink">{title}</h1>
       </div>
-      <div className="ml-auto flex items-center gap-2">{actions}</div>
+      <div className="ml-auto flex items-center gap-2">
+        {actions}
+        <span className="hidden h-5 w-px bg-line sm:block" aria-hidden />
+        <ThemeSwitcher className="hidden sm:inline-flex" />
+        <ThemeCycleButton className="sm:hidden" />
+      </div>
     </header>
   );
 }
@@ -55,7 +61,7 @@ export function BusinessContext({ onShowAlerts }: { onShowAlerts?: () => void })
   const business = ws.activeBusiness;
   if (!business) {
     return (
-      <div className="space-y-2 border-b border-line bg-white px-4 py-3">
+      <div className="space-y-2 border-b border-line bg-surface px-4 py-3">
         <Skeleton className="h-3 w-2/3" />
         <Skeleton className="h-3 w-1/3" />
       </div>
@@ -71,7 +77,7 @@ export function BusinessContext({ onShowAlerts }: { onShowAlerts?: () => void })
   ];
 
   return (
-    <div className="border-b border-line bg-white px-3 pb-3 pt-2.5 sm:px-4">
+    <div className="border-b border-line bg-surface px-3 pb-3 pt-2.5 sm:px-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {modes.map((mode) => (

@@ -9,7 +9,7 @@ import { apiClient } from '../../lib/api-client';
 import { useResource } from '../../lib/use-resource';
 import { cn, formatDateTime, shortSha } from '../../lib/utils';
 import { useWorkspace } from '../../state/workspace';
-import { RollbackDialog } from './rollback-dialog';
+import { LazyRollbackDialog, preloadRollbackDialog } from './lazy-rollback-dialog';
 
 export function Flag({ ok, label, pendingLabel, na }: { ok: boolean; label: string; pendingLabel: string; na?: boolean }) {
   if (na) {
@@ -184,7 +184,14 @@ export function ReleaseDrawer() {
           release?.status === 'PUBLISHED' ? (
             <div className="flex items-center justify-between gap-3">
               <p className="text-2xs text-ink-3">线上异常时可立即回滚，受影响需求会被自动标记。</p>
-              <Button variant="danger" size="sm" icon={<RotateCcw className="h-3.5 w-3.5" />} onClick={() => setRollbackTarget(release)}>
+              <Button
+                variant="danger"
+                size="sm"
+                icon={<RotateCcw className="h-3.5 w-3.5" />}
+                onMouseEnter={preloadRollbackDialog}
+                onFocus={preloadRollbackDialog}
+                onClick={() => setRollbackTarget(release)}
+              >
                 紧急版本回滚
               </Button>
             </div>
@@ -206,7 +213,7 @@ export function ReleaseDrawer() {
           <EmptyState title="版本不存在" />
         )}
       </Sheet>
-      <RollbackDialog release={rollbackTarget} onClose={() => setRollbackTarget(null)} />
+      <LazyRollbackDialog release={rollbackTarget} onClose={() => setRollbackTarget(null)} />
     </>
   );
 }

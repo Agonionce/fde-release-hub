@@ -103,7 +103,7 @@ export function Dialog({
 
   return createPortal(
     <div className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto px-4 py-[8vh]">
-      <div className="fixed inset-0 animate-fade-in bg-[#1F2329]/35" onMouseDown={safeClose} aria-hidden />
+      <div className="fixed inset-0 animate-fade-in scrim" onMouseDown={safeClose} aria-hidden />
       <div
         ref={panelRef}
         data-modal-panel
@@ -113,7 +113,7 @@ export function Dialog({
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
         className={cn(
-          'relative w-full animate-dialog-in rounded-xl border border-line bg-white shadow-overlay focus:outline-none',
+          'relative w-full animate-dialog-in rounded-xl border border-line bg-elevated shadow-overlay focus:outline-none',
           DIALOG_WIDTH[size]
         )}
       >
@@ -177,7 +177,7 @@ export function Sheet({ open, onClose, label, header, children, footer, width = 
 
   return createPortal(
     <div className="fixed inset-0 z-40">
-      <div className="absolute inset-0 animate-fade-in bg-[#1F2329]/25" onMouseDown={onClose} aria-hidden />
+      <div className="absolute inset-0 animate-fade-in scrim" onMouseDown={onClose} aria-hidden />
       <div
         ref={panelRef}
         data-modal-panel
@@ -186,7 +186,7 @@ export function Sheet({ open, onClose, label, header, children, footer, width = 
         aria-label={label}
         tabIndex={-1}
         className={cn(
-          'absolute inset-y-0 right-0 flex w-full animate-sheet-in flex-col border-l border-line bg-white shadow-overlay focus:outline-none',
+          'absolute inset-y-0 right-0 flex w-full animate-sheet-in flex-col border-l border-line bg-elevated shadow-overlay focus:outline-none',
           width === 'lg' ? 'max-w-[640px]' : 'max-w-[480px]'
         )}
       >

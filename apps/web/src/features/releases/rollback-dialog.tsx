@@ -180,7 +180,7 @@ export function RollbackDialog({ release, onClose }: { release: ReleaseSummary |
                 type="button"
                 disabled={submitting}
                 onClick={() => setReason(preset)}
-                className="rounded-full border border-line bg-white px-2 py-0.5 text-2xs text-ink-2 transition-colors duration-150 hover:border-alert-line hover:text-alert-ink"
+                className="rounded-full border border-line bg-surface px-2 py-0.5 text-2xs text-ink-2 transition-colors duration-150 hover:border-alert-line hover:text-alert-ink"
               >
                 {preset}
               </button>

@@ -106,13 +106,13 @@ const FIELDS: Record<ComposerEventType, FieldSpec[]> = {
 
 export function IngestResult({ result }: { result: WebhookIngestResult }) {
   return (
-    <div className="space-y-2 rounded-lg border border-[#BFE6CB] bg-st-rel-soft/60 p-3 text-xs" aria-live="polite">
+    <div className="space-y-2 rounded-lg border border-st-rel/30 bg-st-rel-soft/60 p-3 text-xs" aria-live="polite">
       <p className="font-medium text-st-rel-ink">已处理 {result.processedCount} 个事件</p>
       <p className="break-words text-ink-2">{result.summary}</p>
       {result.affectedRequirements.length > 0 ? (
         <div className="flex flex-wrap gap-1.5">
           {result.affectedRequirements.map((req: RequirementSummary) => (
-            <span key={req.id} className="inline-flex items-center gap-1 rounded border border-line bg-white px-1.5 py-0.5">
+            <span key={req.id} className="inline-flex items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5">
               <span className="font-mono text-2xs text-ink-2">{req.key}</span>
               <StatusPill status={req.status} />
             </span>

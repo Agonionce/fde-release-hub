@@ -37,7 +37,7 @@ export function EventTimeline({
             ) : null}
             <span
               className={cn(
-                'relative z-[1] mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border bg-white',
+                'relative z-[1] mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border bg-surface',
                 rollback ? 'border-alert-line text-alert' : 'border-line text-ink-3'
               )}
             >
@@ -56,7 +56,7 @@ export function EventTimeline({
               {changed || item.requirementKeys.length > 0 ? (
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                   {item.requirementKeys.map((key) => (
-                    <span key={key} className="rounded border border-line bg-white px-1 font-mono text-2xs text-ink-2">
+                    <span key={key} className="rounded border border-line bg-surface px-1 font-mono text-2xs text-ink-2">
                       {key}
                     </span>
                   ))}

@@ -84,9 +84,10 @@ export const MR_STATE_META: Record<MergeRequestState, { label: string; pill: str
 
 /** Priority stays in ink — carmine is reserved for rollback, orange for back-merge debt. */
 export const PRIORITY_META: Record<RequirementPriority, { label: string; className: string }> = {
-  P0: { label: 'P0', className: 'border-ink bg-ink text-white' },
-  P1: { label: 'P1', className: 'border-line-strong bg-white text-ink-2' },
-  P2: { label: 'P2', className: 'border-line bg-white text-ink-3' },
+  // `text-surface` (not white): Obsidian ink is near-white, so a white label would vanish on it.
+  P0: { label: 'P0', className: 'border-ink bg-ink text-surface' },
+  P1: { label: 'P1', className: 'border-line-strong bg-surface text-ink-2' },
+  P2: { label: 'P2', className: 'border-line bg-surface text-ink-3' },
 };
 
 export const TRIGGER_EVENT_LABEL: Record<IMTriggerEventType, string> = {
@@ -118,27 +119,76 @@ export const EVENT_TYPE_LABEL: Record<string, string> = {
   'release.rolled_back': '版本回滚',
 };
 
-/** Feishu interactive card header templates (header tint, title ink, top bar). */
-export const FEISHU_TEMPLATE: Record<FeishuCardColor, { bar: string; header: string; title: string }> = {
-  blue: { bar: '#3370FF', header: '#EBF1FF', title: '#1D4FD7' },
-  wathet: { bar: '#14A9E6', header: '#E6F6FD', title: '#0A6A94' },
-  turquoise: { bar: '#14B8A6', header: '#E3F8F5', title: '#0B7468' },
-  green: { bar: '#2EA44F', header: '#E6F6EA', title: '#17743A' },
-  yellow: { bar: '#E8A600', header: '#FFF6DB', title: '#7A5300' },
-  orange: { bar: '#F07B1D', header: '#FFF2E5', title: '#A84B00' },
-  red: { bar: '#E0245E', header: '#FDECF1', title: '#B4153F' },
-  carmine: { bar: '#C2185B', header: '#FBE9F0', title: '#9C1149' },
-  purple: { bar: '#8B5CF6', header: '#F2ECFF', title: '#6234D4' },
-  indigo: { bar: '#4F5BD5', header: '#EDEEFC', title: '#363FA8' },
-  grey: { bar: '#8A93A3', header: '#F0F2F5', title: '#4B5361' },
+export interface FeishuTemplateTone {
+  /** 3px colour bar above the header. */
+  bar: string;
+  /** Header band tint. */
+  header: string;
+  /** Header title ink. */
+  title: string;
+}
+
+/**
+ * Feishu interactive card header templates, one tone per theme: Daylight mirrors Feishu's light
+ * card heads; Obsidian mirrors Feishu desktop dark mode (deep tinted band, luminous title).
+ */
+export const FEISHU_TEMPLATE: Record<FeishuCardColor, Record<'light' | 'dark', FeishuTemplateTone>> = {
+  blue: {
+    light: { bar: '#3370FF', header: '#EBF1FF', title: '#1D4FD7' },
+    dark: { bar: '#4C8DFF', header: '#182747', title: '#96BEFF' },
+  },
+  wathet: {
+    light: { bar: '#14A9E6', header: '#E6F6FD', title: '#0A6A94' },
+    dark: { bar: '#33B1EB', header: '#132C3F', title: '#82D5FA' },
+  },
+  turquoise: {
+    light: { bar: '#14B8A6', header: '#E3F8F5', title: '#0B7468' },
+    dark: { bar: '#2DD4BF', header: '#0F2E2B', title: '#7EE8D8' },
+  },
+  green: {
+    light: { bar: '#2EA44F', header: '#E6F6EA', title: '#17743A' },
+    dark: { bar: '#3FB950', header: '#153020', title: '#85EA8E' },
+  },
+  yellow: {
+    light: { bar: '#E8A600', header: '#FFF6DB', title: '#7A5300' },
+    dark: { bar: '#F5B027', header: '#332610', title: '#FCD36D' },
+  },
+  orange: {
+    light: { bar: '#F07B1D', header: '#FFF2E5', title: '#A84B00' },
+    dark: { bar: '#F48C36', header: '#362213', title: '#FDBA74' },
+  },
+  red: {
+    light: { bar: '#E0245E', header: '#FDECF1', title: '#B4153F' },
+    dark: { bar: '#F24976', header: '#391725', title: '#FF9AB3' },
+  },
+  carmine: {
+    light: { bar: '#C2185B', header: '#FBE9F0', title: '#9C1149' },
+    dark: { bar: '#E04A86', header: '#36152A', title: '#F9A8C9' },
+  },
+  purple: {
+    light: { bar: '#8B5CF6', header: '#F2ECFF', title: '#6234D4' },
+    dark: { bar: '#A37CFA', header: '#281F45', title: '#D0B9FF' },
+  },
+  indigo: {
+    light: { bar: '#4F5BD5', header: '#EDEEFC', title: '#363FA8' },
+    dark: { bar: '#7C86F0', header: '#1E2246', title: '#B4BBFF' },
+  },
+  grey: {
+    light: { bar: '#8A93A3', header: '#F0F2F5', title: '#4B5361' },
+    dark: { bar: '#8E98A8', header: '#232836', title: '#C5CDD9' },
+  },
 };
 
-/** Deterministic business key tile tints. */
+export function feishuTemplate(color: FeishuCardColor, theme: 'light' | 'dark'): FeishuTemplateTone {
+  return FEISHU_TEMPLATE[color][theme];
+}
+
+/** Deterministic business key tiles: solid `tile-*` fills (tokenised per theme) with white keys. */
 export const BUSINESS_TILE_TINTS = [
-  'bg-[#1F2329] text-white',
-  'bg-brand text-white',
-  'bg-[#17743A] text-white',
-  'bg-[#6234D4] text-white',
-  'bg-[#0A6596] text-white',
-  'bg-[#A84B00] text-white',
+  'bg-tile-1 text-white',
+  'bg-tile-2 text-white',
+  'bg-tile-3 text-white',
+  'bg-tile-4 text-white',
+  'bg-tile-5 text-white',
+  'bg-tile-6 text-white',
 ] as const;

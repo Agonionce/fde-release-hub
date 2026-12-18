@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { LayoutGrid, LoaderCircle, Plus, RotateCcw, Search, Table2, X } from 'lucide-react';
 import type { ListRequirementsQuery, RequirementStatus } from '@fde/shared';
 import { Button } from '../../components/ui/button';
@@ -6,6 +6,7 @@ import { EmptyState, ErrorState } from '../../components/ui/feedback';
 import { SegmentedControl, Select } from '../../components/ui/form';
 import { apiClient } from '../../lib/api-client';
 import { STATUS_ORDER } from '../../lib/presentation';
+import { useFocusShortcut } from '../../lib/use-focus-shortcut';
 import { useResource } from '../../lib/use-resource';
 import { cn, getStatusLabel } from '../../lib/utils';
 import { useWorkspace } from '../../state/workspace';
@@ -40,6 +41,8 @@ export function RequirementsView() {
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [createOpen, setCreateOpen] = useState(false);
   const search = useDebounced(filters.search.trim(), 220);
+  const searchRef = useRef<HTMLInputElement>(null);
+  useFocusShortcut('/', searchRef);
 
   useEffect(() => {
     setFilters(NO_FILTERS);
@@ -61,6 +64,8 @@ export function RequirementsView() {
     businessId ?? ''
   );
 
+  // Until a business is selected (first load) there is nothing to show yet: keep skeletons, not an empty board.
+  const loading = resource.loading || !businessId;
   const hasFilters = Boolean(filters.search || filters.status || filters.repoId || filters.onlyAlerts);
   const count = resource.data?.length ?? 0;
 
@@ -94,17 +99,30 @@ export function RequirementsView() {
       />
       <BusinessContext onShowAlerts={() => setFilters((f) => ({ ...f, onlyAlerts: true }))} />
 
-      <div className="flex flex-wrap items-center gap-2 border-b border-line bg-white px-3 py-2 sm:px-4" role="search">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface px-3 py-2 sm:px-4" role="search">
         <div className="relative w-full sm:w-64">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-3" aria-hidden />
           <input
+            ref={searchRef}
             type="search"
             aria-label="搜索需求"
-            className="field-input h-7 py-1 pl-8 text-xs"
+            aria-keyshortcuts="/"
+            className="field-input peer h-7 py-1 pl-8 pr-7 text-xs"
             placeholder="搜索编号、标题、负责人、分支、版本"
             value={filters.search}
             onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') e.currentTarget.blur();
+            }}
           />
+          {filters.search ? null : (
+            <kbd
+              className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-line bg-canvas px-1 font-mono text-2xs leading-4 text-ink-3 peer-focus:hidden"
+              title="按 / 聚焦搜索"
+            >
+              /
+            </kbd>
+          )}
         </div>
         <Select
           aria-label="按状态筛选"
@@ -138,7 +156,7 @@ export function RequirementsView() {
           onClick={() => setFilters({ ...filters, onlyAlerts: !filters.onlyAlerts })}
           className={cn(
             'inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150',
-            filters.onlyAlerts ? 'border-alert bg-alert-soft text-alert-ink' : 'border-line-strong bg-white text-ink-2 hover:border-ink-4'
+            filters.onlyAlerts ? 'border-alert bg-alert-soft text-alert-ink' : 'border-line-strong bg-surface text-ink-2 hover:border-ink-4'
           )}
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden />
@@ -151,7 +169,7 @@ export function RequirementsView() {
         ) : null}
         <span className="ml-auto inline-flex items-center gap-1.5 text-2xs text-ink-3" aria-live="polite">
           {resource.refreshing ? <LoaderCircle className="h-3 w-3 animate-spin" aria-hidden /> : null}
-          {resource.loading ? '加载中…' : `${count} 个需求`}
+          {loading ? '加载中…' : `${count} 个需求`}
         </span>
       </div>
 
@@ -160,7 +178,7 @@ export function RequirementsView() {
           <div className="p-4">
             <ErrorState error={resource.error} onRetry={resource.reload} title="需求列表加载失败" />
           </div>
-        ) : !resource.loading && count === 0 && layout === 'table' ? (
+        ) : !loading && count === 0 && layout === 'table' ? (
           <EmptyState
             icon={<Search className="h-4 w-4" />}
             title={hasFilters ? '没有符合筛选条件的需求' : '还没有需求'}
@@ -182,9 +200,9 @@ export function RequirementsView() {
             }
           />
         ) : layout === 'board' ? (
-          <KanbanBoard requirements={resource.data} loading={resource.loading} flashes={ws.flashes} onOpen={ws.openRequirement} dense={ws.simulatorOpen} />
+          <KanbanBoard requirements={resource.data} loading={loading} flashes={ws.flashes} onOpen={ws.openRequirement} dense={ws.simulatorOpen} />
         ) : (
-          <RequirementTable requirements={resource.data} loading={resource.loading} flashes={ws.flashes} onOpen={ws.openRequirement} />
+          <RequirementTable requirements={resource.data} loading={loading} flashes={ws.flashes} onOpen={ws.openRequirement} />
         )}
       </div>
 

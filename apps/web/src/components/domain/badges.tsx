@@ -57,7 +57,7 @@ export function WorkflowModeBadge({ mode, compact = false }: { mode: WorkflowMod
       title={meta.hint}
       className={cn(
         'border',
-        mode === 'TRUNK_BASED' ? 'border-[#C9D8FF] bg-brand-soft text-brand-ink' : 'border-[#BFE3F5] bg-st-merged-soft text-st-merged-ink'
+        mode === 'TRUNK_BASED' ? 'border-brand/30 bg-brand-soft text-brand-ink' : 'border-st-merged/30 bg-st-merged-soft text-st-merged-ink'
       )}
     >
       {mode === 'TRUNK_BASED' ? <GitMerge className="h-3 w-3" aria-hidden /> : <GitBranch className="h-3 w-3" aria-hidden />}
@@ -130,9 +130,9 @@ export function VersionPill({
       }
       className={cn(
         'inline-flex h-5 max-w-full shrink-0 items-center gap-1 rounded border px-1.5 font-mono text-2xs',
-        variant === 'live' && 'border-[#BFE6CB] bg-st-rel-soft text-st-rel-ink',
-        variant === 'rolled-back' && 'border-alert-line bg-white text-alert-ink line-through decoration-alert/60',
-        variant === 'candidate' && 'border-dashed border-st-test bg-white text-st-test-ink'
+        variant === 'live' && 'border-st-rel/30 bg-st-rel-soft text-st-rel-ink',
+        variant === 'rolled-back' && 'border-alert-line bg-surface text-alert-ink line-through decoration-alert/60',
+        variant === 'candidate' && 'border-dashed border-st-test bg-surface text-st-test-ink'
       )}
     >
       <Tag className="h-3 w-3 shrink-0" aria-hidden />
@@ -180,7 +180,13 @@ export function BusinessTile({ businessKey, size = 'md' }: { businessKey: string
   );
 }
 
-const AVATAR_TINTS = ['bg-[#DCE7FF] text-[#1D4FD7]', 'bg-[#E3F4FC] text-[#0A6596]', 'bg-[#F2ECFF] text-[#6234D4]', 'bg-[#E6F6EA] text-[#17743A]', 'bg-[#FFF2E5] text-[#A84B00]'];
+const AVATAR_TINTS = [
+  'bg-brand-soft text-brand-ink',
+  'bg-st-merged-soft text-st-merged-ink',
+  'bg-st-pend-soft text-st-pend-ink',
+  'bg-st-rel-soft text-st-rel-ink',
+  'bg-debt-soft text-debt-ink',
+];
 
 export function Avatar({ name, className }: { name: string; className?: string }) {
   const initial = name.trim().slice(0, 1).toUpperCase() || '?';

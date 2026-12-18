@@ -24,7 +24,7 @@ export function EmptyState({
   return (
     <div className={cn('flex flex-col items-center justify-center px-6 py-10 text-center', className)}>
       {icon ? (
-        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white text-ink-3 shadow-card">
+        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-3 shadow-card">
           {icon}
         </div>
       ) : null}
@@ -71,7 +71,7 @@ export function ErrorState({
 const BANNER_TONE = {
   alert: 'border-alert-line bg-alert-soft text-alert-ink',
   debt: 'border-debt-line bg-debt-soft text-debt-ink',
-  info: 'border-[#C9D8FF] bg-brand-soft text-brand-ink',
+  info: 'border-brand/30 bg-brand-soft text-brand-ink',
 } as const;
 
 export function Banner({
