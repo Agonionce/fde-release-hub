@@ -112,7 +112,11 @@ export function RequirementsView() {
             value={filters.search}
             onChange={(e) => setFilters({ ...filters, search: e.target.value })}
             onKeyDown={(e) => {
-              if (e.key === 'Escape') e.currentTarget.blur();
+              if (e.key === 'Escape') {
+                e.preventDefault();
+                if (filters.search) setFilters({ ...filters, search: '' });
+                e.currentTarget.blur();
+              }
             }}
           />
           {filters.search ? null : (

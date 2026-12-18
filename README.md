@@ -2,7 +2,8 @@
 
 > 《FDE X 研发测试题》完整全栈工程实现：通过消费抽象 Git Webhook 事件自动驱动多业务、多仓库需求生命周期流转（`开发中 → 测试中 → 待合入 → 已合入 → 已发布`）、版本发布归属溯源、Hotfix 与线上版本回滚闭环，并通过抽象 IM 接口推送飞书交互卡片通知。
 
-![FDE Release Hub 工作台预览](./docs/assets/workspace-kanban.png)
+![FDE Release Hub 工作台预览（明亮模式）](./docs/assets/workspace-kanban.png)
+![FDE Release Hub 工作台预览（暗夜模式）](./docs/assets/workspace-kanban-dark.png)
 
 ---
 
@@ -19,8 +20,9 @@
 - **清晰的外部集成面向对象抽象**：
   - **Git Webhook 抽象层（`IGitWebhookAdapter`）**：同时提供标准抽象事件适配器（`NormalizedWebhookAdapter`）与原生 GitLab Webhook 载荷适配器（`GitLabWebhookAdapter`，支持 `push` / `tag_push` / `merge_request` / `pipeline`）。
   - **IM 消息发送抽象层（`IIMNotificationSender`）**：默认注入 `FeishuAuditDryRunSender`，无需外部公网配置即可生成标准飞书交互卡片并在前端实时预览。
-- **多业务默认隔离 & 30 秒极速接入 + 内置交互模拟沙盒**：
+- **多业务默认隔离 & 30 秒极速接入 + 内置交互模拟沙盒 + 三态主题体验**：
   - 向导式一键新建业务线、选择主干/分支工作流模板、批量绑定仓库与飞书通知规则；内置 **3 套一键演示剧本 + 自定义 Webhook 调试台 + 环境一键重置**。
+  - 支持 **明亮（Daylight）/ 暗夜（Obsidian）/ 跟随系统** 三种主题模式无缝切换（首屏零白闪、多标签页与系统外观实时联动、飞书卡片双色板适配），支持 `/` 快捷键聚焦搜索与按需懒加载拆包（首屏入口仅 ~141 KB）。
 
 ---
 
@@ -77,7 +79,7 @@ fde/
 
 ```bash
 pnpm typecheck   # 全仓 TypeScript 严格类型检查 (@fde/shared + @fde/server + @fde/web)
-pnpm test        # 运行全仓 66 项 Vitest 自动化测试
-pnpm build       # 全仓类型校验 + 前端生产构建
+pnpm test        # 运行全仓 76 项 Vitest 自动化测试（含状态机、内存库并发事务、三态主题与 UI 交互）
+pnpm build       # 全仓类型校验 + 前端多 Chunk 按需拆包生产构建
 pnpm db:seed     # 手动幂等初始化/重置本地 SQLite 演示数据库
 ```

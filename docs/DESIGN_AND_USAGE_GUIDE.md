@@ -2,7 +2,8 @@
 
 > 对应《FDE X 研发测试题》交付要求第 3 项：说明项目的核心设计思路，并展示项目的使用与验收方式。
 
-![FDE Release Hub 多业务工作台实拍](./assets/workspace-kanban.png)
+![FDE Release Hub 多业务工作台实拍（明亮模式）](./assets/workspace-kanban.png)
+![FDE Release Hub 多业务工作台实拍（暗夜模式）](./assets/workspace-kanban-dark.png)
 
 ---
 
@@ -196,15 +197,15 @@ pnpm dev
 
 ## 五、 自动化测试与质量保障
 
-全仓内置 **66 项自动化单元与集成测试**（覆盖共享状态机原语、内存 SQLite 并发事务隔离、主干发布、分支发布与反合防污染、跨仓木桶聚合、回滚与 Hotfix 恢复、GitLab 原始 Webhook 解析、新业务接入校验以及前端关键交互视图）：
+全仓内置 **76 项自动化单元与集成测试**（覆盖共享状态机原语、内存 SQLite 并发事务隔离、主干发布、分支发布与反合防污染、跨仓木桶聚合、回滚与 Hotfix 恢复、GitLab 原始 Webhook 解析、新业务接入校验、明亮/暗夜/跟随系统三态主题切换以及前端关键交互视图）：
 
 ```bash
 # 全仓 TypeScript 严格类型检查
 pnpm typecheck
 
-# 运行前后端全部 66 项自动化测试
+# 运行前后端全部 76 项自动化测试
 pnpm test
 
-# 构建前端生产产物
+# 构建前端生产产物（React.lazy + manualChunks 按需拆包，主入口仅 ~141 KB）
 pnpm build
 ```

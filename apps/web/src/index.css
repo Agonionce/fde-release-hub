@@ -29,6 +29,9 @@
     --c-brand-hover: 36 91 219;
     --c-brand-soft: 235 241 255;
     --c-brand-ink: 29 79 215;
+    --c-brand-solid: 37 99 235;
+    --c-brand-solid-hover: 29 78 216;
+    --c-brand-solid-active: 30 64 175;
 
     --c-st-dev: 138 147 163;
     --c-st-dev-soft: 238 240 243;
@@ -50,6 +53,9 @@
     --c-alert-soft: 253 236 241;
     --c-alert-ink: 180 21 63;
     --c-alert-line: 246 193 208;
+    --c-alert-solid: 217 28 84;
+    --c-alert-solid-hover: 190 20 70;
+    --c-alert-solid-active: 163 16 59;
     --c-debt: 240 123 29;
     --c-debt-soft: 255 242 229;
     --c-debt-ink: 168 75 0;
@@ -95,6 +101,9 @@
     --c-brand-hover: 105 159 255;
     --c-brand-soft: 24 39 71;
     --c-brand-ink: 150 190 255;
+    --c-brand-solid: 37 99 235;
+    --c-brand-solid-hover: 49 114 245;
+    --c-brand-solid-active: 29 78 216;
 
     --c-st-dev: 142 152 168;
     --c-st-dev-soft: 35 40 54;
@@ -116,6 +125,9 @@
     --c-alert-soft: 57 23 37;
     --c-alert-ink: 255 154 179;
     --c-alert-line: 110 36 61;
+    --c-alert-solid: 217 28 84;
+    --c-alert-solid-hover: 230 43 99;
+    --c-alert-solid-active: 190 20 70;
     --c-debt: 244 140 54;
     --c-debt-soft: 54 34 19;
     --c-debt-ink: 253 186 116;

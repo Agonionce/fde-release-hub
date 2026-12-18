@@ -42,7 +42,15 @@ export default {
         rail: { DEFAULT: c('rail'), hover: c('rail-hover'), active: c('rail-active') },
         line: { DEFAULT: c('line'), strong: c('line-strong') },
         ink: { DEFAULT: c('ink'), 2: c('ink-2'), 3: c('ink-3'), 4: c('ink-4') },
-        brand: { DEFAULT: c('brand'), hover: c('brand-hover'), soft: c('brand-soft'), ink: c('brand-ink') },
+        brand: {
+          DEFAULT: c('brand'),
+          hover: c('brand-hover'),
+          soft: c('brand-soft'),
+          ink: c('brand-ink'),
+          solid: c('brand-solid'),
+          'solid-hover': c('brand-solid-hover'),
+          'solid-active': c('brand-solid-active'),
+        },
         st: {
           dev: { DEFAULT: c('st-dev'), soft: c('st-dev-soft'), ink: c('st-dev-ink') },
           test: { DEFAULT: c('st-test'), soft: c('st-test-soft'), ink: c('st-test-ink') },
@@ -50,7 +58,15 @@ export default {
           merged: { DEFAULT: c('st-merged'), soft: c('st-merged-soft'), ink: c('st-merged-ink') },
           rel: { DEFAULT: c('st-rel'), soft: c('st-rel-soft'), ink: c('st-rel-ink') },
         },
-        alert: { DEFAULT: c('alert'), soft: c('alert-soft'), ink: c('alert-ink'), line: c('alert-line') },
+        alert: {
+          DEFAULT: c('alert'),
+          soft: c('alert-soft'),
+          ink: c('alert-ink'),
+          line: c('alert-line'),
+          solid: c('alert-solid'),
+          'solid-hover': c('alert-solid-hover'),
+          'solid-active': c('alert-solid-active'),
+        },
         debt: { DEFAULT: c('debt'), soft: c('debt-soft'), ink: c('debt-ink'), line: c('debt-line') },
         /** Business key tiles: solid fills that keep white text legible in both themes. */
         tile: { 1: c('tile-1'), 2: c('tile-2'), 3: c('tile-3'), 4: c('tile-4'), 5: c('tile-5'), 6: c('tile-6') },
