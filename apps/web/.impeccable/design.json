@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T00:00:00Z",
+  "generatedAt": "2026-12-18T08:52:47.688236+00:00",
   "title": "Design System: FDE Release Hub",
   "extensions": {
     "colorMeta": {
@@ -435,6 +435,16 @@
           "#FBD3AE",
           "#FFF2E5"
         ]
+      },
+      "elevated": {
+        "role": "neutral",
+        "displayName": "Elevated",
+        "canonical": "#FFFFFF"
+      },
+      "code": {
+        "role": "neutral",
+        "displayName": "Code",
+        "canonical": "#F8F9FB"
       }
     },
     "typographyMeta": {
@@ -549,7 +559,65 @@
         "name": "xl",
         "value": "1280px"
       }
-    ]
+    ],
+    "themes": {
+      "modes": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "default": "system",
+      "storageKey": "fde.theme",
+      "mechanism": "RGB-channel CSS variables under :root (light) and .dark; Tailwind rgb(var(--c-*) / <alpha-value>)",
+      "dark": {
+        "rail": "#0D1017",
+        "rail-hover": "#1A202E",
+        "rail-active": "#232B3D",
+        "canvas": "#11141C",
+        "surface": "#181C26",
+        "elevated": "#1F2533",
+        "code": "#131720",
+        "line": "#252C3B",
+        "line-strong": "#343E52",
+        "ink": "#F0F3F8",
+        "ink-2": "#B8C1CF",
+        "ink-3": "#8A95A7",
+        "ink-4": "#5E687A",
+        "brand": "#4C8DFF",
+        "brand-hover": "#699FFF",
+        "brand-soft": "#182747",
+        "brand-ink": "#96BEFF",
+        "st-dev": "#8E98A8",
+        "st-dev-soft": "#232836",
+        "st-dev-ink": "#C5CDD9",
+        "st-test": "#F5B027",
+        "st-test-soft": "#332610",
+        "st-test-ink": "#FCD36D",
+        "st-pend": "#A37CFA",
+        "st-pend-soft": "#281F45",
+        "st-pend-ink": "#D0B9FF",
+        "st-merged": "#33B1EB",
+        "st-merged-soft": "#132C3F",
+        "st-merged-ink": "#82D5FA",
+        "st-rel": "#3FB950",
+        "st-rel-soft": "#142F20",
+        "st-rel-ink": "#82E88B",
+        "alert": "#F24976",
+        "alert-soft": "#391725",
+        "alert-ink": "#FF9AB3",
+        "alert-line": "#6E243D",
+        "debt": "#F48C36",
+        "debt-soft": "#362213",
+        "debt-ink": "#FDBA74",
+        "debt-line": "#6B3C18",
+        "tile-1": "#343E52",
+        "tile-2": "#3367E0",
+        "tile-3": "#1B783C",
+        "tile-4": "#6846D6",
+        "tile-5": "#0E689A",
+        "tile-6": "#A0520E"
+      }
+    }
   },
   "components": [
     {

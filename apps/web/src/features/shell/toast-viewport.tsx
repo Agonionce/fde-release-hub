@@ -9,7 +9,7 @@ function MessageToast({ toast }: { toast: Extract<ToastItem, { kind: 'success' |
   return (
     <div
       role={toast.kind === 'error' ? 'alert' : 'status'}
-      className="flex items-start gap-2.5 rounded-lg border border-line bg-white px-3 py-2.5 shadow-overlay"
+      className="flex items-start gap-2.5 rounded-lg border border-line bg-elevated px-3 py-2.5 shadow-overlay"
     >
       <Icon
         className={cn(
@@ -51,7 +51,7 @@ export function ToastViewport() {
               className="shadow-overlay"
               meta={
                 <>
-                  <Bot className="h-3 w-3 shrink-0 text-[#3370FF]" aria-hidden />
+                  <Bot className="h-3 w-3 shrink-0 text-brand" aria-hidden />
                   <span className="truncate">FDE Release Bot → {toast.record.targetName}</span>
                 </>
               }

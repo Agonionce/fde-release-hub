@@ -1,5 +1,13 @@
+/**
+ * Every colour is an RGB-channel CSS variable defined twice in `src/index.css`
+ * (`:root` = Daylight, `.dark` = Obsidian Night), so alpha modifiers such as `bg-rail/70`
+ * or `ring-brand/20` keep working in both themes.
+ */
+const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
@@ -27,31 +35,36 @@ export default {
         '2xl': ['22px', '30px'],
       },
       colors: {
-        canvas: '#F7F8FA',
-        rail: { DEFAULT: '#EEF1F5', hover: '#E4E8EE', active: '#DDE3EC' },
-        line: { DEFAULT: '#E4E7EC', strong: '#D0D5DD' },
-        ink: { DEFAULT: '#1F2329', 2: '#4B5361', 3: '#646B77', 4: '#9AA1AC' },
-        brand: { DEFAULT: '#3370FF', hover: '#245BDB', soft: '#EBF1FF', ink: '#1D4FD7' },
+        canvas: c('canvas'),
+        surface: c('surface'),
+        elevated: c('elevated'),
+        code: c('code'),
+        rail: { DEFAULT: c('rail'), hover: c('rail-hover'), active: c('rail-active') },
+        line: { DEFAULT: c('line'), strong: c('line-strong') },
+        ink: { DEFAULT: c('ink'), 2: c('ink-2'), 3: c('ink-3'), 4: c('ink-4') },
+        brand: { DEFAULT: c('brand'), hover: c('brand-hover'), soft: c('brand-soft'), ink: c('brand-ink') },
         st: {
-          dev: { DEFAULT: '#8A93A3', soft: '#EEF0F3', ink: '#4B5361' },
-          test: { DEFAULT: '#F2A50C', soft: '#FFF5DE', ink: '#8A5600' },
-          pend: { DEFAULT: '#8B5CF6', soft: '#F2ECFF', ink: '#6234D4' },
-          merged: { DEFAULT: '#1B9AD6', soft: '#E3F4FC', ink: '#0A6596' },
-          rel: { DEFAULT: '#2EA44F', soft: '#E6F6EA', ink: '#17743A' },
+          dev: { DEFAULT: c('st-dev'), soft: c('st-dev-soft'), ink: c('st-dev-ink') },
+          test: { DEFAULT: c('st-test'), soft: c('st-test-soft'), ink: c('st-test-ink') },
+          pend: { DEFAULT: c('st-pend'), soft: c('st-pend-soft'), ink: c('st-pend-ink') },
+          merged: { DEFAULT: c('st-merged'), soft: c('st-merged-soft'), ink: c('st-merged-ink') },
+          rel: { DEFAULT: c('st-rel'), soft: c('st-rel-soft'), ink: c('st-rel-ink') },
         },
-        alert: { DEFAULT: '#E0245E', soft: '#FDECF1', ink: '#B4153F', line: '#F6C1D0' },
-        debt: { DEFAULT: '#F07B1D', soft: '#FFF2E5', ink: '#A84B00', line: '#FBD3AE' },
+        alert: { DEFAULT: c('alert'), soft: c('alert-soft'), ink: c('alert-ink'), line: c('alert-line') },
+        debt: { DEFAULT: c('debt'), soft: c('debt-soft'), ink: c('debt-ink'), line: c('debt-line') },
+        /** Business key tiles: solid fills that keep white text legible in both themes. */
+        tile: { 1: c('tile-1'), 2: c('tile-2'), 3: c('tile-3'), 4: c('tile-4'), 5: c('tile-5'), 6: c('tile-6') },
       },
       boxShadow: {
-        card: '0 1px 2px rgba(16, 24, 40, 0.05)',
-        raised: '0 2px 6px -1px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04)',
-        overlay: '0 12px 32px -8px rgba(16, 24, 40, 0.22), 0 4px 10px -4px rgba(16, 24, 40, 0.10)',
+        card: 'var(--sh-card)',
+        raised: 'var(--sh-raised)',
+        overlay: 'var(--sh-overlay)',
       },
       keyframes: {
         'flash-ring': {
-          '0%': { boxShadow: '0 0 0 0 rgba(51, 112, 255, 0.0)', backgroundColor: '#EBF1FF' },
-          '30%': { boxShadow: '0 0 0 3px rgba(51, 112, 255, 0.35)', backgroundColor: '#EBF1FF' },
-          '100%': { boxShadow: '0 0 0 0 rgba(51, 112, 255, 0.0)', backgroundColor: '#FFFFFF' },
+          '0%': { boxShadow: '0 0 0 0 rgb(var(--c-brand) / 0)', backgroundColor: 'rgb(var(--c-brand-soft))' },
+          '30%': { boxShadow: '0 0 0 3px rgb(var(--c-brand) / 0.35)', backgroundColor: 'rgb(var(--c-brand-soft))' },
+          '100%': { boxShadow: '0 0 0 0 rgb(var(--c-brand) / 0)', backgroundColor: 'rgb(var(--c-surface))' },
         },
         'sheet-in': {
           '0%': { transform: 'translateX(24px)', opacity: '0' },

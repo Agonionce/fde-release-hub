@@ -20,7 +20,7 @@ export function SimulatorPanel() {
       aria-label="模拟器"
       className="fixed inset-y-0 right-0 z-30 flex w-full max-w-[400px] animate-sheet-in flex-col border-l border-line bg-canvas shadow-overlay lg:static lg:z-auto lg:w-[340px] lg:shrink-0 lg:shadow-none xl:w-[380px]"
     >
-      <div className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-white px-3">
+      <div className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-surface px-3">
         <FlaskConical className="h-4 w-4 text-brand" aria-hidden />
         <h2 className="text-sm font-semibold text-ink">模拟器</h2>
         <div className="ml-auto flex items-center gap-1">
@@ -38,7 +38,7 @@ export function SimulatorPanel() {
           </IconButton>
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-2 border-b border-line bg-white px-3 py-2">
+      <div className="flex shrink-0 items-center gap-2 border-b border-line bg-surface px-3 py-2">
         <SegmentedControl
           label="模拟方式"
           size="sm"

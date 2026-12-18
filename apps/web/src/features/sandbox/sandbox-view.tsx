@@ -13,7 +13,7 @@ export function SandboxView() {
       <PageHeader title="模拟沙盒" actions={<ResetDemoButton />} />
       <div className="min-h-0 flex-1 overflow-auto lg:overflow-hidden">
         <div className="grid gap-4 p-3 sm:p-4 lg:h-full lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_440px]">
-          <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-white shadow-card">
+          <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-card">
             <div className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-2">
               <SegmentedControl
                 label="模拟方式"

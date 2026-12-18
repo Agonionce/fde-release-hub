@@ -2,10 +2,156 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Dual palette (docs/THEME_AND_FE_OPTIMIZATION_SPEC.md §3).
+ * Values are space-separated RGB channels consumed as `rgb(var(--c-x) / <alpha>)`.
+ * Daylight is the default; Obsidian Night applies under `html.dark` (set pre-paint in index.html).
+ */
 @layer base {
+  :root {
+    color-scheme: light;
+
+    --c-rail: 238 241 245;
+    --c-rail-hover: 228 232 238;
+    --c-rail-active: 221 227 236;
+    --c-canvas: 247 248 250;
+    --c-surface: 255 255 255;
+    --c-elevated: 255 255 255;
+    --c-code: 248 249 251;
+    --c-line: 228 231 236;
+    --c-line-strong: 208 213 221;
+    --c-ink: 31 35 41;
+    --c-ink-2: 75 83 97;
+    --c-ink-3: 100 107 119;
+    --c-ink-4: 154 161 172;
+
+    --c-brand: 51 112 255;
+    --c-brand-hover: 36 91 219;
+    --c-brand-soft: 235 241 255;
+    --c-brand-ink: 29 79 215;
+
+    --c-st-dev: 138 147 163;
+    --c-st-dev-soft: 238 240 243;
+    --c-st-dev-ink: 75 83 97;
+    --c-st-test: 242 165 12;
+    --c-st-test-soft: 255 245 222;
+    --c-st-test-ink: 138 86 0;
+    --c-st-pend: 139 92 246;
+    --c-st-pend-soft: 242 236 255;
+    --c-st-pend-ink: 98 52 212;
+    --c-st-merged: 27 154 214;
+    --c-st-merged-soft: 227 244 252;
+    --c-st-merged-ink: 10 101 150;
+    --c-st-rel: 46 164 79;
+    --c-st-rel-soft: 230 246 234;
+    --c-st-rel-ink: 23 116 58;
+
+    --c-alert: 224 36 94;
+    --c-alert-soft: 253 236 241;
+    --c-alert-ink: 180 21 63;
+    --c-alert-line: 246 193 208;
+    --c-debt: 240 123 29;
+    --c-debt-soft: 255 242 229;
+    --c-debt-ink: 168 75 0;
+    --c-debt-line: 251 211 174;
+
+    --c-tile-1: 31 35 41;
+    --c-tile-2: 51 112 255;
+    --c-tile-3: 23 116 58;
+    --c-tile-4: 98 52 212;
+    --c-tile-5: 10 101 150;
+    --c-tile-6: 168 75 0;
+
+    /* Browser surfaces & effects */
+    --c-placeholder: 111 118 130;
+    --c-scroll: 205 211 220;
+    --c-scroll-hover: 174 182 194;
+    --c-skeleton-a: 238 240 243;
+    --c-skeleton-b: 246 247 249;
+
+    --sh-card: 0 1px 2px rgb(16 24 40 / 0.05);
+    --sh-raised: 0 2px 6px -1px rgb(16 24 40 / 0.08), 0 1px 2px rgb(16 24 40 / 0.04);
+    --sh-overlay: 0 12px 32px -8px rgb(16 24 40 / 0.22), 0 4px 10px -4px rgb(16 24 40 / 0.1);
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --c-rail: 13 16 23;
+    --c-rail-hover: 26 32 46;
+    --c-rail-active: 35 43 61;
+    --c-canvas: 17 20 28;
+    --c-surface: 24 28 38;
+    --c-elevated: 31 37 51;
+    --c-code: 19 23 32;
+    --c-line: 37 44 59;
+    --c-line-strong: 52 62 82;
+    --c-ink: 240 243 248;
+    --c-ink-2: 184 193 207;
+    --c-ink-3: 138 149 167;
+    --c-ink-4: 94 104 122;
+
+    --c-brand: 76 141 255;
+    --c-brand-hover: 105 159 255;
+    --c-brand-soft: 24 39 71;
+    --c-brand-ink: 150 190 255;
+
+    --c-st-dev: 142 152 168;
+    --c-st-dev-soft: 35 40 54;
+    --c-st-dev-ink: 197 205 217;
+    --c-st-test: 245 176 39;
+    --c-st-test-soft: 51 38 16;
+    --c-st-test-ink: 252 211 109;
+    --c-st-pend: 163 124 250;
+    --c-st-pend-soft: 40 31 69;
+    --c-st-pend-ink: 208 185 255;
+    --c-st-merged: 51 177 235;
+    --c-st-merged-soft: 19 44 63;
+    --c-st-merged-ink: 130 213 250;
+    --c-st-rel: 63 185 80;
+    --c-st-rel-soft: 20 47 32;
+    --c-st-rel-ink: 130 232 139;
+
+    --c-alert: 242 73 118;
+    --c-alert-soft: 57 23 37;
+    --c-alert-ink: 255 154 179;
+    --c-alert-line: 110 36 61;
+    --c-debt: 244 140 54;
+    --c-debt-soft: 54 34 19;
+    --c-debt-ink: 253 186 116;
+    --c-debt-line: 107 60 24;
+
+    --c-tile-1: 52 62 82;
+    --c-tile-2: 51 103 224;
+    --c-tile-3: 27 120 60;
+    --c-tile-4: 104 70 214;
+    --c-tile-5: 14 104 154;
+    --c-tile-6: 160 82 14;
+
+    --c-placeholder: 125 136 154;
+    --c-scroll: 47 55 71;
+    --c-scroll-hover: 63 74 94;
+    --c-skeleton-a: 30 35 48;
+    --c-skeleton-b: 38 45 60;
+
+    /* Obsidian separates layers by surface lightness + hairlines; shadows stay restrained. */
+    --sh-card: 0 1px 2px rgb(0 0 0 / 0.28);
+    --sh-raised: 0 2px 6px -1px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.24);
+    --sh-overlay: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 4px 12px -4px rgb(0 0 0 / 0.35);
+  }
+
+  /* One-frame guard so a theme flip does not stagger every `transition-colors` element. */
+  .theme-switching,
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    background-color: rgb(var(--c-canvas));
   }
 
   body {
@@ -14,23 +160,23 @@
   }
 
   ::selection {
-    background: rgba(51, 112, 255, 0.18);
-    color: #1f2329;
+    background: rgb(var(--c-brand) / 0.24);
+    color: rgb(var(--c-ink));
   }
 
   input,
   textarea,
   select {
-    caret-color: #3370ff;
+    caret-color: rgb(var(--c-brand));
   }
 
   ::placeholder {
-    color: #6f7682;
+    color: rgb(var(--c-placeholder));
     opacity: 1;
   }
 
   :focus-visible {
-    outline: 2px solid #3370ff;
+    outline: 2px solid rgb(var(--c-brand));
     outline-offset: 2px;
   }
 
@@ -40,7 +186,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #cdd3dc transparent;
+    scrollbar-color: rgb(var(--c-scroll)) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -49,28 +195,35 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background-color: #cdd3dc;
+    background-color: rgb(var(--c-scroll));
     border-radius: 999px;
     border: 3px solid transparent;
     background-clip: content-box;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background-color: #aeb6c2;
+    background-color: rgb(var(--c-scroll-hover));
   }
 
-  *::-webkit-scrollbar-track {
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
     background: transparent;
   }
 }
 
 @layer components {
   .skeleton {
-    @apply animate-shimmer rounded bg-[linear-gradient(90deg,#EEF0F3_0%,#F6F7F9_50%,#EEF0F3_100%)] bg-[length:200%_100%];
+    @apply animate-shimmer rounded bg-[length:200%_100%];
+    background-image: linear-gradient(
+      90deg,
+      rgb(var(--c-skeleton-a)) 0%,
+      rgb(var(--c-skeleton-b)) 50%,
+      rgb(var(--c-skeleton-a)) 100%
+    );
   }
 
   .field-input {
-    @apply block w-full rounded-md border border-line-strong bg-white px-2.5 py-1.5 text-sm text-ink shadow-card transition-colors duration-150 hover:border-ink-4 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:bg-canvas disabled:text-ink-3;
+    @apply block w-full rounded-md border border-line-strong bg-surface px-2.5 py-1.5 text-sm text-ink shadow-card transition-colors duration-150 hover:border-ink-4 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:bg-canvas disabled:text-ink-3;
   }
 
   select.field-input {
@@ -85,7 +238,12 @@
   }
 
   .code-block {
-    @apply overflow-auto rounded-md border border-line bg-[#F8F9FB] p-3 font-mono text-2xs leading-[18px] text-ink-2;
+    @apply overflow-auto rounded-md border border-line bg-code p-3 font-mono text-2xs leading-[18px] text-ink-2;
+  }
+
+  /* Modal / sheet scrim: deeper in Obsidian so floating layers separate from the board. */
+  .scrim {
+    @apply bg-black/45 backdrop-blur-[1px] dark:bg-black/65;
   }
 }
 

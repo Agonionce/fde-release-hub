@@ -82,7 +82,7 @@ export function Switch({
       >
         <span
           className={cn(
-            'inline-block h-3 w-3 rounded-full bg-white shadow-card transition-transform duration-150',
+            'inline-block h-3 w-3 rounded-full bg-surface shadow-card transition-transform duration-150 dark:bg-ink',
             checked ? 'translate-x-3.5' : 'translate-x-0.5'
           )}
         />
@@ -131,7 +131,7 @@ export function SegmentedControl<T extends string>({
             className={cn(
               'inline-flex items-center gap-1.5 whitespace-nowrap rounded font-medium transition-colors duration-150',
               size === 'sm' ? 'h-6 px-2 text-xs' : 'h-7 px-2.5 text-sm',
-              selected ? 'bg-white text-ink shadow-card' : 'text-ink-3 hover:text-ink'
+              selected ? 'bg-elevated text-ink shadow-card' : 'text-ink-3 hover:text-ink'
             )}
           >
             {opt.icon}
@@ -163,14 +163,14 @@ export function Checkbox({
     <label
       className={cn(
         'flex cursor-pointer items-start gap-2 rounded-md border px-2.5 py-2 text-sm transition-colors duration-150',
-        checked ? 'border-brand/40 bg-brand-soft/60' : 'border-line bg-white hover:border-line-strong',
+        checked ? 'border-brand/40 bg-brand-soft/60' : 'border-line bg-surface hover:border-line-strong',
         disabled && 'cursor-not-allowed opacity-60',
         className
       )}
     >
       <input
         type="checkbox"
-        className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#3370FF]"
+        className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-brand"
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}

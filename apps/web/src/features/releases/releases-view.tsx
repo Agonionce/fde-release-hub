@@ -11,7 +11,7 @@ import { cn, formatDateTime, formatRelativeTime } from '../../lib/utils';
 import { useWorkspace } from '../../state/workspace';
 import { BusinessContext, PageHeader, SimulatorToggle } from '../shell/page-header';
 import { Flag } from './release-drawer';
-import { RollbackDialog } from './rollback-dialog';
+import { LazyRollbackDialog, preloadRollbackDialog } from './lazy-rollback-dialog';
 
 type StatusFilter = ReleaseStatus | 'ALL';
 
@@ -40,6 +40,7 @@ export function ReleasesView() {
     businessId ?? ''
   );
   const releases = resource.data;
+  const loading = resource.loading || !businessId;
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -48,11 +49,11 @@ export function ReleasesView() {
 
       <div className="min-h-0 flex-1 overflow-auto">
         <div className="space-y-4 p-3 sm:p-4">
-          <section aria-label="各仓库线上版本" className="overflow-hidden rounded-xl border border-line bg-white shadow-card">
+          <section aria-label="各仓库线上版本" className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
             <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-px bg-line">
               {business
                 ? business.repositories.map((repo) => (
-                    <div key={repo.id} className="flex items-center gap-3 bg-white px-4 py-3">
+                    <div key={repo.id} className="flex items-center gap-3 bg-surface px-4 py-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
                           <span className="truncate font-mono text-sm font-medium text-ink">{repo.name}</span>
@@ -77,7 +78,7 @@ export function ReleasesView() {
                     </div>
                   ))
                 : [0, 1].map((i) => (
-                    <div key={i} className="space-y-2 bg-white px-4 py-3">
+                    <div key={i} className="space-y-2 bg-surface px-4 py-3">
                       <Skeleton className="w-1/2" />
                       <Skeleton className="w-1/3" />
                     </div>
@@ -117,7 +118,7 @@ export function ReleasesView() {
           {resource.error && !releases ? (
             <ErrorState error={resource.error} onRetry={resource.reload} title="版本列表加载失败" />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-line bg-white shadow-card">
+            <div className="overflow-x-auto rounded-xl border border-line bg-surface shadow-card">
               <table className="w-full min-w-[900px] border-collapse text-left text-sm">
                 <thead className="bg-canvas text-2xs text-ink-3">
                   <tr className="border-b border-line">
@@ -132,7 +133,7 @@ export function ReleasesView() {
                   </tr>
                 </thead>
                 <tbody>
-                  {resource.loading
+                  {loading
                     ? Array.from({ length: 4 }).map((_, i) => (
                         <tr key={i} className="border-b border-line last:border-0">
                           {Array.from({ length: 6 }).map((__, j) => (
@@ -215,6 +216,8 @@ export function ReleasesView() {
                                 size="xs"
                                 variant="danger-soft"
                                 icon={<RotateCcw className="h-3 w-3" />}
+                                onMouseEnter={preloadRollbackDialog}
+                                onFocus={preloadRollbackDialog}
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setRollbackTarget(rel);
@@ -228,7 +231,7 @@ export function ReleasesView() {
                       ))}
                 </tbody>
               </table>
-              {!resource.loading && releases?.length === 0 ? (
+              {!loading && releases?.length === 0 ? (
                 <EmptyState
                   icon={<Rocket className="h-4 w-4" />}
                   title={status !== 'ALL' || repoId !== 'ALL' ? '没有符合条件的版本' : '还没有发布记录'}
@@ -245,7 +248,7 @@ export function ReleasesView() {
         </div>
       </div>
 
-      <RollbackDialog release={rollbackTarget} onClose={() => setRollbackTarget(null)} />
+      <LazyRollbackDialog release={rollbackTarget} onClose={() => setRollbackTarget(null)} />
     </div>
   );
 }

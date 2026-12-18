@@ -82,6 +82,27 @@ describe('Workspace shell & requirements view (mock engine)', () => {
     expect(within(card).getByText('0/2')).toBeInTheDocument();
   });
 
+  it('focuses the requirement search with "/" unless the user is typing in a field', async () => {
+    await renderWorkspace();
+    const search = screen.getByRole('searchbox', { name: '搜索需求' });
+    expect(search).toHaveAttribute('aria-keyshortcuts', '/');
+
+    const status = screen.getByRole('combobox', { name: '按状态筛选' });
+    status.focus();
+    fireEvent.keyDown(status, { key: '/' });
+    expect(search).not.toHaveFocus();
+
+    fireEvent.keyDown(document.body, { key: '/' });
+    expect(search).toHaveFocus();
+    fireEvent.keyDown(search, { key: 'Escape' });
+    expect(search).not.toHaveFocus();
+
+    fireEvent.click(screen.getByRole('button', { name: /PAY-101/ }));
+    await screen.findByRole('dialog', { name: /PAY-101 需求详情/ });
+    fireEvent.keyDown(document.body, { key: '/' });
+    expect(search).not.toHaveFocus();
+  });
+
   it('navigates between workspace views', async () => {
     await renderWorkspace();
     fireEvent.click(within(sidebarNav()).getByRole('button', { name: /版本发布/ }));

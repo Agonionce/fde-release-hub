@@ -18,7 +18,7 @@ export function RequirementTable({
 }) {
   return (
     <div className="p-3 sm:p-4">
-      <div className="overflow-x-auto rounded-xl border border-line bg-white shadow-card">
+      <div className="overflow-x-auto rounded-xl border border-line bg-surface shadow-card">
         <table className="w-full min-w-[960px] border-collapse text-left text-sm">
           <thead className="sticky top-0 z-[1] bg-canvas text-2xs text-ink-3">
             <tr className="border-b border-line">
@@ -90,7 +90,7 @@ export function RequirementTable({
                                   key={t.id}
                                   className={cn(
                                     'inline-flex h-5 items-center gap-1 rounded border px-1.5 text-2xs',
-                                    limiting ? 'border-ink/25 bg-white font-semibold' : 'border-line bg-white',
+                                    limiting ? 'border-ink/25 bg-surface font-semibold' : 'border-line bg-surface',
                                     t.rollbackInfo && 'border-alert-line'
                                   )}
                                   title={limiting ? '最短板仓库' : undefined}

@@ -29,7 +29,7 @@ export function FeishuOutbox() {
     <div className="flex min-h-0 flex-col">
       <div className="border-b border-line px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3370FF] text-white" aria-hidden>
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white" aria-hidden>
             <MessageSquare className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
@@ -50,7 +50,7 @@ export function FeishuOutbox() {
               onClick={() => setFilter(key)}
               className={cn(
                 'rounded-full border px-2 py-0.5 text-2xs transition-colors duration-150',
-                filter === key ? 'border-brand bg-brand-soft text-brand-ink' : 'border-line bg-white text-ink-3 hover:text-ink'
+                filter === key ? 'border-brand bg-brand-soft text-brand-ink' : 'border-line bg-surface text-ink-3 hover:text-ink'
               )}
             >
               {key === 'ALL' ? `全部 ${records?.length ?? 0}` : `${TRIGGER_EVENT_LABEL[key]} ${counts.get(key)}`}
@@ -58,7 +58,7 @@ export function FeishuOutbox() {
           ))}
         </div>
       </div>
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-[#F5F6F7] px-4 py-4">
+      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-canvas px-4 py-4">
         {resource.loading ? (
           [0, 1].map((i) => (
             <div key={i} className="flex gap-2.5">
@@ -110,7 +110,7 @@ export function GitEventStream() {
 export function SandboxSidePanel() {
   const [tab, setTab] = useState<'im' | 'events'>('im');
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-white shadow-card">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-card">
       <div className="flex items-center justify-between border-b border-line px-4 py-2">
         <SegmentedControl
           label="输出面板"

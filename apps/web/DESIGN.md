@@ -4,6 +4,8 @@ description: A daylight release desk where every requirement shows the repo that
 colors:
   canvas: "#F7F8FA"
   surface: "#FFFFFF"
+  elevated: "#FFFFFF"
+  code: "#F8F9FB"
   rail: "#EEF1F5"
   rail-hover: "#E4E8EE"
   rail-active: "#DDE3EC"
@@ -40,6 +42,12 @@ colors:
   debt-soft: "#FFF2E5"
   debt-ink: "#A84B00"
   debt-line: "#FBD3AE"
+  tile-1: "#1F2329"
+  tile-2: "#3370FF"
+  tile-3: "#17743A"
+  tile-4: "#6234D4"
+  tile-5: "#0A6596"
+  tile-6: "#A84B00"
 typography:
   headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Microsoft YaHei\", \"Helvetica Neue\", Arial, sans-serif"
@@ -199,11 +207,11 @@ components:
     rounded: "{rounded.lg}"
     padding: "10px 14px"
   dialog:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.elevated}"
     rounded: "{rounded.xl}"
     padding: "16px 20px"
   sheet:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.elevated}"
     width: "640px"
   sidebar:
     backgroundColor: "{colors.rail}"
@@ -216,7 +224,7 @@ components:
 
 **Creative North Star: "The Release Desk"**
 
-A daylight workbench for PMs and 发布经理 who keep it open all day. Cool paper ground, white work surfaces, and a tinted slate rail make a calm, Linear / 飞书项目 caliber product shell; the colour in the room belongs almost entirely to *state*. Five status hues on one ramp tell you where a requirement sits, two alarm colours tell you what is wrong, and Feishu blue tells you where to act. Nothing else is decorated.
+A daylight workbench for PMs and 发布经理 who keep it open all day. Cool paper ground, white work surfaces, and a tinted slate rail make a calm, Linear / 飞书项目 caliber product shell; the colour in the room belongs almost entirely to *state*. Five status hues on one ramp tell you where a requirement sits, two alarm colours tell you what is wrong, and Feishu blue tells you where to act. Nothing else is decorated. An **Obsidian** night palette mirrors every token for late release windows (明亮 / 暗夜 / 跟随系统); the frontmatter lists the Daylight values, and [Themes](#themes-daylight--obsidian) lists Obsidian.
 
 Density is the job, not a compromise. The body runs at 13px with tabular numerals, labels at 11px, controls at 28–32px tall, and the board fills the width with five equal columns. Hierarchy comes from weight (500/600), ink steps, and hairline borders, never from size jumps or ornament. Evidence (branches, SHAs, versions, repo names, event types) is set in mono so it reads as fact, distinct from prose.
 
@@ -250,7 +258,10 @@ Each of the five canonical statuses owns a triplet: a solid (dots, plank segment
 
 ### Neutral
 - **Cool Paper** (canvas): app ground, dialog/sheet footers, disabled inputs.
-- **White** (surface): cards, header strip, inputs, dialogs, sheets.
+- **Surface** (surface; white in Daylight): cards, header strip, filter bar, tables, inputs.
+- **Elevated** (elevated; white in Daylight, one step lighter than surface in Obsidian): dialogs, sheets, toasts, the selected segment thumb, Feishu cards.
+- **Code** (code): code blocks and webhook JSON previews.
+- **Tile** (tile-1…6): solid business-key tiles and the product mark's base; white key text in both themes.
 - **Slate Rail** (rail / rail-hover / rail-active): sidebar, kanban column wells (at 70%), segmented-control track, ghost hover and active nav fills.
 - **Hairline** (line) and **Firm Hairline** (line-strong): card and section borders; input and secondary-button borders, dashed empty slots.
 - **Ink ladder** (ink, ink-2, ink-3, ink-4): primary text; secondary text and branch labels; meta text, counts, timestamps; icons, chevrons and disabled text only.
@@ -262,7 +273,30 @@ Each of the five canonical statuses owns a triplet: a solid (dots, plank segment
 
 **The Blue-Means-Act Rule.** Feishu Blue marks where to act or what is selected/focused. It is not a status colour and not a fill for large areas.
 
-**The Feishu Quarantine Rule.** The Feishu card palette (template bars and headers, #DEE0E3 borders, #646A73 meta text, #F2F3F5 tags) lives only inside FeishuCard / FeishuMessage previews, where it faithfully imitates Feishu. It does not leak into the workspace chrome.
+**The Feishu Quarantine Rule.** The Feishu template palette (header bars, header tints and title inks per template colour, each with a Daylight and an Obsidian tone in `FEISHU_TEMPLATE`) lives only inside FeishuCard / FeishuMessage previews, where it imitates Feishu desktop in both modes. The card body itself uses workspace tokens (elevated surface, line, ink ladder, rail tags), and no template colour leaks into the workspace chrome.
+
+## Themes (Daylight / Obsidian)
+
+Three modes: **明亮** (light), **暗夜** (dark), **跟随系统** (system, the default). The choice persists in `localStorage['fde.theme']`; in system mode the app follows live `prefers-color-scheme` changes without a reload. A pre-paint script in `index.html` stamps `html.dark`, `data-theme` and `color-scheme` before first paint (zero white flash, native scrollbars and `<select>` menus match), and an inline `html` background covers the moment before CSS arrives.
+
+**Mechanism.** Every colour is an RGB-channel variable (`--c-surface: 255 255 255`) declared under `:root` (Daylight) and `.dark` (Obsidian); Tailwind maps each token to `rgb(var(--c-…) / <alpha-value>)`, so components use the same classes in both themes and alpha modifiers (`bg-rail/70`, `ring-brand/20`) keep working. Shadows (`--sh-card/raised/overlay`), skeleton shimmer, scrollbars, placeholder, selection and caret are variables too. A one-frame `theme-switching` guard suppresses colour transitions during a flip.
+
+**Obsidian values** (same token names as the frontmatter):
+
+| Group | Tokens → Obsidian |
+| :--- | :--- |
+| Surfaces | rail #0D1017 · rail-hover #1A202E · rail-active #232B3D · canvas #11141C · surface #181C26 · elevated #1F2533 · code #131720 |
+| Lines & ink | line #252C3B · line-strong #343E52 · ink #F0F3F8 · ink-2 #B8C1CF · ink-3 #8A95A7 · ink-4 #5E687A |
+| Brand | brand #4C8DFF · brand-hover #699FFF · brand-soft #182747 · brand-ink #96BEFF |
+| Status (solid / soft / ink) | dev #8E98A8 / #232836 / #C5CDD9 · test #F5B027 / #332610 / #FCD36D · pend #A37CFA / #281F45 / #D0B9FF · merged #33B1EB / #132C3F / #82D5FA · rel #3FB950 / #142F20 / #82E88B |
+| Alarms (solid / soft / ink / line) | alert #F24976 / #391725 / #FF9AB3 / #6E243D · debt #F48C36 / #362213 / #FDBA74 / #6B3C18 |
+| Tiles | #343E52 · #3367E0 · #1B783C · #6846D6 · #0E689A · #A0520E |
+
+**The No-Pure-Black Rule.** Obsidian never uses #000 for a surface. Depth is a luminance ladder, `rail < canvas < surface < elevated`, plus 1px lines; shadows are black-based but restrained, and the only black is the modal scrim (45% Daylight / 65% Obsidian, 1px blur).
+
+**The Same-Class Rule.** Components never branch on theme for colour: use `bg-surface`, `bg-elevated`, `bg-code`, `border-line`, `text-ink*` and the status/alarm triplets. `text-white` appears only on solid brand, alarm, success and tile fills; text on solid ink uses `text-surface` (P0), because Obsidian ink is near-white. The one sanctioned JS branch is `FEISHU_TEMPLATE[color][resolvedTheme]`, since Feishu head colours are content, not tokens.
+
+**Switcher.** A 3-icon radiogroup (`Sun` 明亮 / `Moon` 暗夜 / `Monitor` 跟随系统, `aria-label="主题模式"`, roving tabindex, arrow keys) sits at the right end of every page header; 跟随系统's tooltip names the resolved mode. The sidebar footer carries a small copy next to the API-mode dot; the 60px rail and phone header use a single cycle button.
 
 ## Typography
 
@@ -298,7 +332,7 @@ Spacing follows Tailwind's 4px grid, with 2px reserved for plank segment gaps. C
 
 ## Elevation & Depth
 
-Flat by default with hairline borders; shadows are thin and cool (rgba(16, 24, 40, …)). Resting surfaces carry a 1px whisper shadow so white cards lift just off the paper; a card gains a slightly stronger shadow on hover; only things that genuinely float (dialogs, sheets, toasts, the mobile nav and overlay simulator) get the overlay shadow, over a 25–35% ink scrim.
+Flat by default with hairline borders; shadows are thin and cool in Daylight (rgba(16, 24, 40, …)) and black-based but restrained in Obsidian, where surface luminance does most of the layering (see Themes). Resting surfaces carry a 1px whisper shadow so white cards lift just off the paper; a card gains a slightly stronger shadow on hover; only things that genuinely float (dialogs, sheets, toasts, the mobile nav and overlay simulator) get the overlay shadow, over the black scrim (45% Daylight, 65% Obsidian).
 
 ### Shadow Vocabulary
 - **Card** (`box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05)`): resting cards, inputs, primary/secondary buttons, selected segment, active business row.

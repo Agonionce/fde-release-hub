@@ -9,11 +9,11 @@ const VARIANT: Record<Variant, string> = {
   primary:
     'bg-brand text-white shadow-card hover:bg-brand-hover active:bg-brand-ink disabled:bg-brand/50',
   secondary:
-    'border border-line-strong bg-white text-ink shadow-card hover:border-ink-4 hover:bg-canvas active:bg-rail disabled:text-ink-4 disabled:hover:bg-white',
+    'border border-line-strong bg-surface text-ink shadow-card hover:border-ink-4 hover:bg-canvas active:bg-rail disabled:text-ink-4 disabled:hover:bg-surface',
   ghost: 'text-ink-2 hover:bg-rail-hover hover:text-ink active:bg-rail-active disabled:text-ink-4 disabled:hover:bg-transparent',
   danger: 'bg-alert text-white shadow-card hover:bg-alert-ink active:bg-alert-ink disabled:bg-alert/50',
   'danger-soft':
-    'border border-alert-line bg-white text-alert-ink hover:bg-alert-soft active:bg-alert-soft disabled:opacity-50',
+    'border border-alert-line bg-surface text-alert-ink hover:bg-alert-soft active:bg-alert-soft disabled:opacity-50',
 };
 
 const SIZE: Record<Size, string> = {

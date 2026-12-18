@@ -38,7 +38,7 @@ function Section({ title, aside, children }: { title: string; aside?: ReactNode;
 
 function MrRow({ mr }: { mr: MergeRequestRecord }) {
   return (
-    <div className="rounded-md border border-line bg-white px-3 py-2">
+    <div className="rounded-md border border-line bg-surface px-3 py-2">
       <div className="flex items-start gap-2">
         <GitPullRequest className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-3" aria-hidden />
         <div className="min-w-0 flex-1">
@@ -135,7 +135,7 @@ function DrawerBody({ detail }: { detail: RequirementDetail }) {
         {history.length === 0 ? (
           <p className="text-xs text-ink-3">尚未随任何版本发布。</p>
         ) : (
-          <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
+          <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
             {history.map((rel) => {
               const active = detail.publishedVersions.some((p) => p.releaseId === rel.releaseId);
               return (

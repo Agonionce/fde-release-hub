@@ -32,7 +32,7 @@ export function RequirementCard({
       onClick={onOpen}
       aria-label={`${requirement.key} ${requirement.title}`}
       className={cn(
-        'group block w-full rounded-lg border bg-white p-3 text-left shadow-card transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-raised',
+        'group block w-full rounded-lg border bg-surface p-3 text-left shadow-card transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-raised',
         requirement.hasRollbackAlert ? 'border-alert-line' : 'border-line',
         flashing && 'animate-flash-ring'
       )}
@@ -85,7 +85,7 @@ export function RequirementCard({
 
 export function RequirementCardSkeleton() {
   return (
-    <div className="space-y-2.5 rounded-lg border border-line bg-white p-3" aria-hidden>
+    <div className="space-y-2.5 rounded-lg border border-line bg-surface p-3" aria-hidden>
       <div className="flex items-center gap-2">
         <div className="skeleton h-3 w-14" />
         <div className="skeleton h-3 w-6" />

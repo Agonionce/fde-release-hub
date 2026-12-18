@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { FlaskConical, GitBranch, Plus, Rocket, RotateCcw, SquareKanban } from 'lucide-react';
 import type { BusinessDetail } from '@fde/shared';
 import { BusinessTile, WorkflowModeBadge } from '../../components/domain/badges';
 import { LogoMark } from '../../components/domain/logo';
 import { Skeleton, ErrorState } from '../../components/ui/feedback';
+import { ThemeCycleButton, ThemeSwitcher } from '../../components/ui/theme-switcher';
 import { WORKFLOW_MODE_META } from '../../lib/presentation';
 import { cn } from '../../lib/utils';
 import { useWorkspace, type WorkspaceView } from '../../state/workspace';
-import { OnboardingDialog } from './onboarding-dialog';
+const loadOnboarding = () => import('./onboarding-dialog');
+const OnboardingDialog = lazy(() => loadOnboarding().then((m) => ({ default: m.OnboardingDialog })));
+/** Warm the wizard chunk on hover/focus so the dialog opens instantly. */
+const preloadOnboarding = () => void loadOnboarding();
 
 const NAV: Array<{ view: WorkspaceView; label: string; icon: typeof SquareKanban; hint: string }> = [
   { view: 'requirements', label: '需求', icon: SquareKanban, hint: '需求全生命周期与版本溯源' },
@@ -25,7 +29,7 @@ function BusinessRow({ business, active, onSelect }: { business: BusinessDetail;
       aria-current={active ? 'true' : undefined}
       className={cn(
         'group w-full rounded-lg px-2 py-2 text-left transition-colors duration-150',
-        active ? 'bg-white shadow-card ring-1 ring-line' : 'hover:bg-rail-hover'
+        active ? 'bg-surface shadow-card ring-1 ring-line' : 'hover:bg-rail-hover'
       )}
     >
       <div className="flex items-center gap-2">
@@ -115,7 +119,7 @@ function CollapsedRail({ onOnboard }: { onOnboard: () => void }) {
               title={`${business.name} · ${business.releasedRequirementCount}/${business.requirementCount} 已发布`}
               aria-current={active ? 'true' : undefined}
               onClick={() => ws.selectBusiness(business.id)}
-              className={cn('relative rounded-lg p-1 transition-colors duration-150', active ? 'bg-white shadow-card ring-1 ring-line' : 'hover:bg-rail-hover')}
+              className={cn('relative rounded-lg p-1 transition-colors duration-150', active ? 'bg-surface shadow-card ring-1 ring-line' : 'hover:bg-rail-hover')}
             >
               <BusinessTile businessKey={business.key} />
               {business.rollbackAlertCount > 0 ? (
@@ -133,13 +137,20 @@ function CollapsedRail({ onOnboard }: { onOnboard: () => void }) {
           aria-label="新建业务快捷接入"
           title="新建业务快捷接入"
           onClick={onOnboard}
+          onMouseEnter={preloadOnboarding}
+          onFocus={preloadOnboarding}
           className="flex h-9 w-9 items-center justify-center rounded-lg border border-dashed border-line-strong text-ink-3 transition-colors duration-150 hover:border-brand hover:text-brand"
         >
           <Plus className="h-4 w-4" aria-hidden />
         </button>
       </div>
-      <div className="flex h-10 shrink-0 items-center" title={ws.apiMode === 'mock' ? '本地 Mock 引擎' : '已连接后端 /api'}>
-        <span className={cn('h-1.5 w-1.5 rounded-full', ws.apiMode === 'mock' ? 'bg-st-test' : 'bg-st-rel')} aria-hidden />
+      <div className="flex shrink-0 flex-col items-center gap-1 border-t border-line py-2">
+        <ThemeCycleButton />
+        <span
+          className={cn('h-1.5 w-1.5 rounded-full', ws.apiMode === 'mock' ? 'bg-st-test' : 'bg-st-rel')}
+          title={ws.apiMode === 'mock' ? '本地 Mock 引擎' : '已连接后端 /api'}
+          aria-hidden
+        />
       </div>
     </div>
   );
@@ -212,7 +223,9 @@ export function Sidebar() {
         <button
           type="button"
           onClick={() => setOnboardingOpen(true)}
-          className="mt-1 flex h-8 w-full items-center gap-2 rounded-md border border-dashed border-line-strong px-2 text-sm text-ink-2 transition-colors duration-150 hover:border-brand hover:bg-white hover:text-brand"
+          onMouseEnter={preloadOnboarding}
+          onFocus={preloadOnboarding}
+          className="mt-1 flex h-8 w-full items-center gap-2 rounded-md border border-dashed border-line-strong px-2 text-sm text-ink-2 transition-colors duration-150 hover:border-brand hover:bg-surface hover:text-brand"
         >
           <Plus className="h-4 w-4" aria-hidden />
           新建业务快捷接入
@@ -253,11 +266,15 @@ export function Sidebar() {
         ) : null}
       </div>
 
-      <div className="shrink-0 border-t border-line px-4 py-2.5 text-2xs text-ink-3">
-        <span className="inline-flex items-center gap-1.5">
-          <span className={cn('h-1.5 w-1.5 rounded-full', ws.apiMode === 'mock' ? 'bg-st-test' : 'bg-st-rel')} aria-hidden />
-          {ws.apiMode === 'mock' ? '本地 Mock 引擎（VITE_API_MOCK）' : '已连接后端 /api'}
+      <div className="flex shrink-0 items-center gap-2 border-t border-line py-2 pl-4 pr-2.5 text-2xs text-ink-3">
+        <span
+          className="inline-flex min-w-0 items-center gap-1.5"
+          title={ws.apiMode === 'mock' ? '本地 Mock 引擎（VITE_API_MOCK=true）' : '已连接后端 /api'}
+        >
+          <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', ws.apiMode === 'mock' ? 'bg-st-test' : 'bg-st-rel')} aria-hidden />
+          <span className="truncate">{ws.apiMode === 'mock' ? '本地 Mock 引擎' : '已连接后端 /api'}</span>
         </span>
+        <ThemeSwitcher label="侧栏主题切换" size="sm" className="ml-auto" />
       </div>
     </div>
   );
@@ -276,11 +293,15 @@ export function Sidebar() {
       </aside>
       {ws.navOpen ? (
         <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 animate-fade-in bg-[#1F2329]/30" onMouseDown={() => ws.setNavOpen(false)} aria-hidden />
+          <div className="absolute inset-0 animate-fade-in scrim" onMouseDown={() => ws.setNavOpen(false)} aria-hidden />
           <aside className="absolute inset-y-0 left-0 w-[264px] animate-sheet-in border-r border-line bg-rail shadow-overlay">{content}</aside>
         </div>
       ) : null}
-      <OnboardingDialog open={onboardingOpen} onClose={() => setOnboardingOpen(false)} />
+      {onboardingOpen ? (
+        <Suspense fallback={null}>
+          <OnboardingDialog open onClose={() => setOnboardingOpen(false)} />
+        </Suspense>
+      ) : null}
     </>
   );
 }
